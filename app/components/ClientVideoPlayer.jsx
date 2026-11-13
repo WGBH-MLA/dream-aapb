@@ -70,21 +70,23 @@ export default function ClientVideoPlayer(props){
           setPippy(pippyValue)
         })
 
-        window.addEventListener('keyup', (e) => {
-          e.preventDefault()
-          switch(e.code){
-            case "Space":
-              togglePlayer(player)
-              break
-            case "ArrowLeft":
-              skipPlayer(player, -5)
-              break
-            case "ArrowRight":
-              skipPlayer(player, 5)
-              break
-            
+        window.addEventListener('keydown', (e) => {
+          let p = document.getElementById("vjs-player_html5_api")
+          if(document.activeElement === p){
+            // disable unless player element is focused
+            if(e.code === "Space" || e.code === "ArrowLeft" || e.code === "ArrowRight"){
+              // leave other keys functionality alone
+              e.preventDefault()
+              if(e.code === "Space"){
+                togglePlayer(player)
+              } else if(e.code === "ArrowLeft"){
+                skipPlayer(player, -10)
+              } else if(e.code === "ArrowRight"){
+                skipPlayer(player, 10)
+              }              
+            }  
           }
-
+          
         })
 
         // this.on('ended', function() {
@@ -117,7 +119,6 @@ export default function ClientVideoPlayer(props){
       <Thumbnail
         guid={ props.guid }
         mediaType={ props.mediaType }
-        cmsPlayer={ props.cmsPlayer }
       />
     )
   }

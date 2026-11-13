@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import thumbnailURL from "../utils/thumbnailURL"
 import { checkVisible } from "../utils/helpers"
+import { ThumbnailTypes } from "../utils/ThumbnailTypes"
 
 // exists
 const UNKNOWN = -1
@@ -18,10 +19,12 @@ export default function Thumbnail(props) {
     var url = thumbnailURL(props.guid)
 
     var classes
-    if(props.searchResult){
+    if(props.type === ThumbnailTypes.SEARCHRESULT){
       classes = "thumbnail hit-thumbnail"
-    } else if(props.cmsPlayer){
+    } else if(props.type === ThumbnailTypes.CMS){
       classes = "thumbnail cms-thumbnail"
+     } else if(props.type === ThumbnailTypes.WATCHTHIS){
+      classes = "thumbnail watch-thumbnail"
     } else {
       classes = "thumbnail show-thumbnail"
     }

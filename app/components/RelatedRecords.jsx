@@ -12,8 +12,8 @@ export default function RelatedRecords(props){
     />
   })
   return (
-    <div className="related-records">
-      <div className="related-records-content smartop">
+    <div className="related-records-container">
+      <div className="related-records smartop">
         { niceItems }
       </div>
     </div>

@@ -1,4 +1,5 @@
 import { useEffect, useState, useRef } from 'react'
+
 import {
   FileLock,
   FileQuestion,
@@ -165,7 +166,21 @@ export default function AAPBRecord(props) {
   }
 
   if(showPlayer) {
-    recordBlock = <div className='content-aapbblock'><VideoPlayer guid={props.guid} mediaURL={props.mediaURL} mediaType={props.mediaType} mediaPlayable={playable(props.pbcore)} title={props.title} wide={props.wide} startTime={props.startTime} endTime={props.endTime} cmsPlayer={true} /></div>
+    recordBlock = (
+      <div className='content-aapbblock'>
+        <VideoPlayer
+          guid={props.guid}
+          mediaURL={props.mediaURL}
+          mediaType={props.mediaType}
+          mediaPlayable={playable(props.pbcore)}
+          title={props.title}
+          wide={props.wide}
+          startTime={props.startTime}
+          endTime={props.endTime}
+          type={ ThumbnailTypes.CMS }
+        />
+      </div>
+    )
   } else {
 
     if (realMediaPlayer) {

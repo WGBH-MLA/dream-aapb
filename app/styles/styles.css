@@ -1,3 +1,9 @@
+/*wariables*/
+:root {
+  --player-height: 10.5em;
+  --poster-height: 25em;
+}
+
 /*instant*/
 ul.ais-Pagination-list {
   display: block;
@@ -1453,11 +1459,29 @@ div.related-records div.nice-item {
 div.related-records div.nice-item h2 {
   font-size: 0.65em;
 }
+
+div.watch-this {
+  left: 0;
+  top: 0;
+  position: absolute;
+  background-color: #00f;
+}
+
+div.watch-this div.watch-this-content {
+  display: inline-flex;
+  background-color: #0f0;
+}
+
+div.watch-this div.watch-this-content div.watch-item {
+  width: 4em;
+  height: 4em;
+  background-color: #f00;
+}
+
 div.instantiation-blurb {
   padding: 1em;
   background-color: #ddf;
   font-size: 0.8em;
-
 }
 
 div.instantiation-blurb ul {
@@ -1471,8 +1495,8 @@ div.instantiation-blurb ul li {
 
 div#show-media {
   width: 100%;
-  height: 10.5em;
-  max-height: 10.5em;
+  height: var(--player-height);
+  max-height: var(--player-height);
   display: inline-flex;
 }
 
@@ -1557,8 +1581,7 @@ div.video-player-container {
   background-color: #000;
   width: 100%;
 
-  /*should be same as height of div#show-media*/
-  height: 10.5em;
+  height: var(--player-height);
   transition: height 0.8s, width 0.8s;
   z-index: 100;
 }
@@ -1585,6 +1608,11 @@ div.video-player-container.mini {
 }
 
 /*videojs custom styles*/
+div#vjs-player, div#vjs-player div.vjs-poster {
+  height: var(--poster-height);
+  min-height: var(--poster-height);
+}
+
 vjs-audio-description-button {
   color: #fff; /* white icon */
 }
@@ -1763,7 +1791,7 @@ div.transcript-viewer-container div.transcript-viewer-header.open b {
   color: #aaa;
 }
 
-div.transcript-viewer-container div.transcript-search a.transcript-search-button.disable svg {
+div.transcript-viewer-container div.transcript-search a.transcript-search-button.disable svg, div.transcript-viewer-container div.transcript-search label.disable {
   color: #aaa;
 }
 
@@ -3910,6 +3938,10 @@ div.newsletter-bar input[type="submit"] {
 
 /*beeg*/
 @media only screen and (min-width: 1600px) {
+  /*taller playerfor big screels*/
+  :root {
+    var(--player-height): 14em;
+  }
 
   div.hit-thumbnail img {
     height: 12em;
@@ -3946,12 +3978,7 @@ div.newsletter-bar input[type="submit"] {
     max-width: 9.3%;
   }
 
-  /*show page*/
-
-  div#show-media {
-    height: 14em;
-    max-height: 14em;
-  }
+  /*====show page====*/
 
   /*bigtviewer*/
   div.transcript-viewer-container div.transcript-search {

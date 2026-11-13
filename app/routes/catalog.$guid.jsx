@@ -7,6 +7,7 @@ import ShowBox from "../components/ShowBox"
 import TranscriptViewer from "../components/TranscriptViewer"
 import Viewer from "../components/Viewer"
 import RelatedRecords from "../components/RelatedRecords"
+import WatchThis from "../components/WatchThis"
 import Agreement from "../components/Agreement"
 
 import { getRecord } from "../utils/getRecord"
@@ -180,7 +181,7 @@ export default function ShowRecord() {
   }
 
   let credits, orgs, identifiers
-  let title, descriptionsByType, titlesByType, mediaType, eachId, producingOrg, contributingOrgs, creators, coverages, dates, pbCore, instantiations, subjects, duration, assetTypes, topics, relatedRecords
+  let title, descriptionsByType, titlesByType, mediaType, eachId, producingOrg, contributingOrgs, creators, coverages, dates, pbCore, instantiations, subjects, duration, assetTypes, topics, relatedRecords, watchThis
   let transcript
   let videoPlayerClasses = "media-area-container"
 
@@ -365,6 +366,14 @@ export default function ShowRecord() {
         </div>
       )
     }
+
+    if(notEmpty(data.related_records)){
+      watchThis = (
+        <div className="watch-this-container">
+          <WatchThis records={ data.related_records } />
+        </div>
+      )
+    }    
   }
 
   return (
@@ -387,8 +396,11 @@ export default function ShowRecord() {
                 adHLSURL={ data.adHLSURL }
                 captionURL={ data.captionURL }
               />
+
+              { watchThis }
             </div>
             { transcript }
+
           </div>
 
           <div className="show-metadata-container smarbot">

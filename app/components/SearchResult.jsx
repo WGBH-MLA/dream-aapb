@@ -1,4 +1,5 @@
 import Thumbnail from "../components/Thumbnail"
+import { ThumbnailTypes } from "../utils/ThumbnailTypes"
 
 function aapbGuid(descdoc){
   if(descdoc && descdoc.pbcoreIdentifier && descdoc.pbcoreIdentifier.length > 0){
@@ -73,7 +74,11 @@ export default function SearchResult({hit}){
       {/*TODO back to search link, with your query saved*/}
       <a href={`/catalog/${guid}`} >
         <div className="hit-thumbnail-container smarbot">
-          <Thumbnail guid={ guid } searchResult={true} mediaType={ media_type } />
+          <Thumbnail
+            guid={ guid }
+            mediaType={ media_type }
+            type={ ThumbnailTypes.SEARCHRESULT }
+          />
         </div>
       </a>
 

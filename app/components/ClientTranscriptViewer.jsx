@@ -160,7 +160,7 @@ function TranscriptLine(props){
 }
 
 function TranscriptSearch(props){
-  let matchLabel, matchX
+  let matchLabel, matchX, matchClass
   let buttonClass, upClass, downClass
   buttonClass = upClass = downClass = "transcript-search-button"
   upClass += " transcript-search-button-first"
@@ -168,12 +168,14 @@ function TranscriptSearch(props){
   if(props.query){
     if(props.numMatches > 0 && truth(props.selectedMatch)){
       // we always get a props.selectedMatch, even when tehres no query
-      matchLabel = `${props.selectedMatch+1} of ${props.numMatches}`
+      matchLabel = `${props.selectedMatch+1}/${props.numMatches}`
+      matchClass = ""
       matchX = <X />
     } else {
-      matchLabel = `0 matches`
+      matchLabel = `0/0`
       upClass += " disable"
       downClass += " disable"
+      matchClass = "disable"
     }
   
   } else {
@@ -196,7 +198,7 @@ function TranscriptSearch(props){
         defaultValue={ props.query }
         placeholder="Search the transcript..."
       />
-      <label>{ matchLabel }</label>
+      <label className={ matchClass }>{ matchLabel }</label>
       <a className={ buttonClass } onClick={ props.clearQuery }>{ matchX }</a>
       <a className={ upClass } onClick={ (e) => props.handleMatchChange(false) }><ChevronUp /></a>
       <a className={ downClass } onClick={ (e) => props.handleMatchChange(true) }><ChevronDown /></a>

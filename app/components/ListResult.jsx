@@ -1,6 +1,5 @@
-import ScoreLight from "../components/ScoreLight"
 import Thumbnail from "../components/Thumbnail"
-import { niceTitle } from "../utils/helpers"
+import { ThumbnailTypes } from "../utils/ThumbnailTypes"
 
 function aapbGuid(descdoc){
   if(descdoc && descdoc.pbcoreIdentifier && descdoc.pbcoreIdentifier.length > 0){
@@ -37,7 +36,11 @@ export default function ListResult({hit}){
     <div className="search-result list">
       <a href={`/catalog/${guid}`} >
         <div className="hit-thumbnail-container">
-          <Thumbnail guid={ guid } searchResult={true} mediaType={ hit.media_type } />
+          <Thumbnail 
+            guid={ guid } 
+            mediaType={ hit.media_type }
+            type={ ThumbnailTypes.SEARCHRESULT }
+          />
         </div>
       </a>
 
