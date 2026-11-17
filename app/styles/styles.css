@@ -2,6 +2,7 @@
 :root {
   --player-height: 10.5em;
   --poster-height: 25em;
+
 }
 
 /*instant*/
@@ -1609,8 +1610,13 @@ div.video-player-container.mini {
 
 /*videojs custom styles*/
 div#vjs-player, div#vjs-player div.vjs-poster {
+  z-index: 20000;
   height: var(--poster-height);
   min-height: var(--poster-height);
+}
+
+div.video-player-container div video {
+  z-index: 30000;
 }
 
 vjs-audio-description-button {
@@ -3940,8 +3946,9 @@ div.newsletter-bar input[type="submit"] {
 @media only screen and (min-width: 1600px) {
   /*taller playerfor big screels*/
   :root {
-    var(--player-height): 14em;
+    --player-height: 14em;
   }
+
 
   div.hit-thumbnail img {
     height: 12em;

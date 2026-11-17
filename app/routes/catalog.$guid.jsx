@@ -367,7 +367,7 @@ export default function ShowRecord() {
       )
     }
 
-    if(notEmpty(data.related_records)){
+    if(false && notEmpty(data.related_records)){
       watchThis = (
         <div className="watch-this-container">
           <WatchThis records={ data.related_records } />
