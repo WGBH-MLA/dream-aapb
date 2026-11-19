@@ -1,193 +1,3 @@
-// copied
-
-// desc card
-if(ctx.pbcoreDescriptionDocument != null && ctx.pbcoreDescriptionDocument.pbcoreDescription != null && ctx.pbcoreDescriptionDocument.pbcoreDescription instanceof String){
-  String descVal = ctx.pbcoreDescriptionDocument.pbcoreDescription;
-  HashMap descObj = new HashMap();
-  descObj.text = descVal;
-  ctx.pbcoreDescriptionDocument.pbcoreDescription = new ArrayList();
-  ctx.pbcoreDescriptionDocument.pbcoreDescription.add(descObj);
-}
-
-// title texti + cardi
-if(ctx.pbcoreDescriptionDocument != null && ctx.pbcoreDescriptionDocument.pbcoreTitle != null && ctx.pbcoreDescriptionDocument.pbcoreTitle instanceof String){
-  String titVal = ctx.pbcoreDescriptionDocument.pbcoreTitle;
-  HashMap titObj = new HashMap();
-  titObj.text = titVal;
-  ctx.pbcoreDescriptionDocument.pbcoreTitle = new ArrayList();
-  ctx.pbcoreDescriptionDocument.pbcoreTitle.add(titObj);
-}
-
-// title cardi only
-if(ctx.pbcoreDescriptionDocument != null && ctx.pbcoreDescriptionDocument.pbcoreTitle != null && ctx.pbcoreDescriptionDocument.pbcoreTitle instanceof HashMap){
-  HashMap titObj = ctx.pbcoreDescriptionDocument.pbcoreTitle;
-  ctx.pbcoreDescriptionDocument.pbcoreTitle = new ArrayList();
-  ctx.pbcoreDescriptionDocument.pbcoreTitle.add(titObj);
-}
-
-
-
-
-// desc
-if(ctx.pbcoreDescriptionDocument != null && ctx.pbcoreDescriptionDocument.pbcoreDescription != null && ctx.pbcoreDescriptionDocument.pbcoreDescription.length > 0){
-  for(int x=0; x<ctx.pbcoreDescriptionDocument.pbcoreDescription.length; x++){
-    if(ctx.pbcoreDescriptionDocument.pbcoreDescription[x] != null && ctx.pbcoreDescriptionDocument.pbcoreDescription[x] instanceof String){
-      String descVal = ctx.pbcoreDescriptionDocument.pbcoreDescription[x];
-      ctx.pbcoreDescriptionDocument.pbcoreDescription[x] = new HashMap();
-      ctx.pbcoreDescriptionDocument.pbcoreDescription[x].text = descVal;
-    }
-  }
-}
-
-// fix instantiation cardinality
-if(ctx.pbcoreDescriptionDocument != null && ctx.pbcoreDescriptionDocument.pbcoreInstantiation != null && ctx.pbcoreDescriptionDocument.pbcoreInstantiation instanceof HashMap){
-  HashMap instVal = ctx.pbcoreDescriptionDocument.pbcoreInstantiation;
-  ctx.pbcoreDescriptionDocument.pbcoreInstantiation = new ArrayList();
-  ctx.pbcoreDescriptionDocument.pbcoreInstantiation.add(instVal);
-}
-
-// fix instantiationAnnotation cardinality
-if(ctx.pbcoreDescriptionDocument != null && ctx.pbcoreDescriptionDocument.pbcoreInstantiation != null){
-  for(int y=0; y < ctx.pbcoreDescriptionDocument.pbcoreInstantiation.length; y++){
-    if(ctx.pbcoreDescriptionDocument.pbcoreInstantiation[y] != null && ctx.pbcoreDescriptionDocument.pbcoreInstantiation[y].instantiationAnnotation != null && ctx.pbcoreDescriptionDocument.pbcoreInstantiation[y].instantiationAnnotation instanceof HashMap){
-      HashMap iAVal = ctx.pbcoreDescriptionDocument.pbcoreInstantiation[y].instantiationAnnotation;
-      ctx.pbcoreDescriptionDocument.pbcoreInstantiation[y].instantiationAnnotation = new ArrayList();
-      ctx.pbcoreDescriptionDocument.pbcoreInstantiation[y].instantiationAnnotation.add(iAVal);
-    }
-  }
-}
-
-
-// fix instantiationmediatype cardinality
-if(ctx.pbcoreDescriptionDocument != null && ctx.pbcoreDescriptionDocument.pbcoreInstantiation != null && ctx.pbcoreDescriptionDocument.pbcoreInstantiation.length > 0){
-  for(int w=0; w < ctx.pbcoreDescriptionDocument.pbcoreInstantiation.length; w++){
-    if(ctx.pbcoreDescriptionDocument.pbcoreInstantiation[w].instantiationMediaType != null && ctx.pbcoreDescriptionDocument.pbcoreInstantiation[w].instantiationMediaType instanceof String){
-      String imVal = ctx.pbcoreDescriptionDocument.pbcoreInstantiation[w].instantiationMediaType;
-      ctx.pbcoreDescriptionDocument.pbcoreInstantiation[w].instantiationMediaType = new HashMap();
-      ctx.pbcoreDescriptionDocument.pbcoreInstantiation[w].instantiationMediaType.text = imVal;
-    }
-  }
-}
-
-// fix instantiationPhysical/ textiness
-if(ctx.pbcoreDescriptionDocument != null && ctx.pbcoreDescriptionDocument.pbcoreInstantiation != null && ctx.pbcoreDescriptionDocument.pbcoreInstantiation.length > 0){
-  for(int q=0; q < ctx.pbcoreDescriptionDocument.pbcoreInstantiation.length; q++){
-    if(ctx.pbcoreDescriptionDocument.pbcoreInstantiation[q].instantiationPhysical != null && ctx.pbcoreDescriptionDocument.pbcoreInstantiation[q].instantiationPhysical instanceof String){
-      String ipVal = ctx.pbcoreDescriptionDocument.pbcoreInstantiation[q].instantiationPhysical;
-      HashMap ipObj = new HashMap();
-      ipObj.text = ipVal;
-      ctx.pbcoreDescriptionDocument.pbcoreInstantiation[q].instantiationPhysical = ipObj;
-    }
-  }
-}
-
-// fix instantiationDigital textiness
-if(ctx.pbcoreDescriptionDocument != null && ctx.pbcoreDescriptionDocument.pbcoreInstantiation != null && ctx.pbcoreDescriptionDocument.pbcoreInstantiation.length > 0){
-  for(int r=0; r < ctx.pbcoreDescriptionDocument.pbcoreInstantiation.length; r++){
-    if(ctx.pbcoreDescriptionDocument.pbcoreInstantiation[r].instantiationDigital != null && ctx.pbcoreDescriptionDocument.pbcoreInstantiation[r].instantiationDigital instanceof String){
-      String idVal = ctx.pbcoreDescriptionDocument.pbcoreInstantiation[r].instantiationDigital;
-      HashMap idObj = new HashMap();
-      idObj.text = idVal;
-      ctx.pbcoreDescriptionDocument.pbcoreInstantiation[r].instantiationDigital = idObj;
-    }
-  }
-}
-
-
-// fix pbcoreAnnotation cardinality
-if(ctx.pbcoreDescriptionDocument != null && ctx.pbcoreDescriptionDocument.pbcoreAnnotation != null){
-
-  if(ctx.pbcoreDescriptionDocument.pbcoreAnnotation instanceof HashMap){
-
-    HashMap annoVal = ctx.pbcoreDescriptionDocument.pbcoreAnnotation;
-    ctx.pbcoreDescriptionDocument.pbcoreAnnotation = new ArrayList();
-    ctx.pbcoreDescriptionDocument.pbcoreAnnotation.add(annoVal);
-  }
-}
-
-// fix pbcoreAssetDate cardinality
-if(ctx.pbcoreDescriptionDocument != null && ctx.pbcoreDescriptionDocument.pbcoreAssetDate != null){
-
-  if(ctx.pbcoreDescriptionDocument.pbcoreAssetDate instanceof HashMap){
-
-    HashMap assVal = ctx.pbcoreDescriptionDocument.pbcoreAssetDate;
-    ctx.pbcoreDescriptionDocument.pbcoreAssetDate = new ArrayList();
-    ctx.pbcoreDescriptionDocument.pbcoreAssetDate.add(assVal);
-  }
-}
-
-
-// genre annotation and source
-if( ctx.pbcoreDescriptionDocument != null && ctx.pbcoreDescriptionDocument.pbcoreGenre != null && ctx.pbcoreDescriptionDocument.pbcoreGenre instanceof ArrayList){
-  for(int n=0; n < ctx.pbcoreDescriptionDocument.pbcoreGenre.length; n++){
-
-    if(ctx.pbcoreDescriptionDocument.pbcoreGenre[n] != null && ctx.pbcoreDescriptionDocument.pbcoreGenre[n].annotation != null && ctx.pbcoreDescriptionDocument.pbcoreGenre[n].annotation instanceof HashMap ){
-      String oldGenreAnno = ctx.pbcoreDescriptionDocument.pbcoreGenre[n].annotation.text;
-      ctx.pbcoreDescriptionDocument.pbcoreGenre[n].annotation = oldGenreAnno;
-    }
-
-    if(ctx.pbcoreDescriptionDocument.pbcoreGenre[n] != null && ctx.pbcoreDescriptionDocument.pbcoreGenre[n].source != null && ctx.pbcoreDescriptionDocument.pbcoreGenre[n].source instanceof HashMap ){
-      String oldGenreSource = ctx.pbcoreDescriptionDocument.pbcoreGenre[n].source.text;
-      ctx.pbcoreDescriptionDocument.pbcoreGenre[n].source = oldGenreSource;
-    }
-  }
-}
-
-// fix pbcorecreator cardi
-if(ctx.pbcoreDescriptionDocument != null && ctx.pbcoreDescriptionDocument.pbcoreCreator != null && ctx.pbcoreDescriptionDocument.pbcoreCreator instanceof HashMap){
-  HashMap creatorVal = ctx.pbcoreDescriptionDocument.pbcoreCreator;
-  ctx.pbcoreDescriptionDocument.pbcoreCreator = new ArrayList();
-  ctx.pbcoreDescriptionDocument.pbcoreCreator.add(creatorVal);
-}
-
-// fix creatorrole cardi
-if(ctx.pbcoreDescriptionDocument != null && ctx.pbcoreDescriptionDocument.pbcoreCreator != null && ctx.pbcoreDescriptionDocument.pbcoreCreator.length > 0){
-  for(int t=0; t < ctx.pbcoreDescriptionDocument.pbcoreCreator.length; t++){
-    if(ctx.pbcoreDescriptionDocument.pbcoreCreator[t] != null && ctx.pbcoreDescriptionDocument.pbcoreCreator[t].creatorRole != null && ctx.pbcoreDescriptionDocument.pbcoreCreator[t].creatorRole instanceof HashMap){
-      HashMap creRoleVal = ctx.pbcoreDescriptionDocument.pbcoreCreator[t].creatorRole;
-      ctx.pbcoreDescriptionDocument.pbcoreCreator[t].creatorRole = new ArrayList();
-      ctx.pbcoreDescriptionDocument.pbcoreCreator.creatorRole.add(creRoleVal);
-    }
-  }
-}
-
-// fix pbcore creator textiness
-if(ctx.pbcoreDescriptionDocument != null && ctx.pbcoreDescriptionDocument.pbcoreCreator != null && ctx.pbcoreDescriptionDocument.pbcoreCreator.length > 0){
-  for(int p=0; p < ctx.pbcoreDescriptionDocument.pbcoreCreator.length; p++){
-    if(ctx.pbcoreDescriptionDocument.pbcoreCreator[p].creator != null && ctx.pbcoreDescriptionDocument.pbcoreCreator[p].creator instanceof String){
-      String creVal = ctx.pbcoreDescriptionDocument.pbcoreCreator[p].creator;
-      ctx.pbcoreDescriptionDocument.pbcoreCreator[p].creator = new HashMap();
-      ctx.pbcoreDescriptionDocument.pbcoreCreator[p].creator.text = creVal;
-    }
-
-    if(ctx.pbcoreDescriptionDocument.pbcoreCreator[p].creatorRole != null && ctx.pbcoreDescriptionDocument.pbcoreCreator[p].creatorRole instanceof String){
-      String croVal = ctx.pbcoreDescriptionDocument.pbcoreCreator[p].creatorRole;
-      ctx.pbcoreDescriptionDocument.pbcoreCreator[p].creatorRole = new ArrayList();
-      ctx.pbcoreDescriptionDocument.pbcoreCreator[p].creatorRole.add(croVal);
-    }    
-  }
-}
-
-
-
-
-// reall v
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 // producing org field
 ctx.producing_org = null;
 if(ctx.pbcoreDescriptionDocument != null && ctx.pbcoreDescriptionDocument.pbcoreCreator != null && ctx.pbcoreDescriptionDocument.pbcoreCreator.length > 0){
@@ -395,8 +205,6 @@ if(ctx.pbcoreDescriptionDocument.pbcoreAssetDate != null && ctx.pbcoreDescriptio
           month = second;
           day = third;
 
-        //   // f = DateTimeFormatter.ofPattern("yyyy-MM-dd").withZone(ZoneOffset.UTC);
-        //   // zdt = ZonedDateTime.from( f.parse(ctx.pbcoreDescriptionDocument.pbcoreAssetDate[l].text) );
           f = DateTimeFormatter.ofPattern("yyyy-MM-dd");
           date = LocalDate.from( f.parse(ctx.pbcoreDescriptionDocument.pbcoreAssetDate[l].text) );
 
@@ -405,8 +213,6 @@ if(ctx.pbcoreDescriptionDocument.pbcoreAssetDate != null && ctx.pbcoreDescriptio
           day = second;
           year = third;
 
-        //   // f = DateTimeFormatter.ofPattern("MM-dd-yyyy").withZone(ZoneOffset.UTC);
-        //   // zdt = ZonedDateTime.from( f.parse(ctx.pbcoreDescriptionDocument.pbcoreAssetDate[l].text) );
           f = DateTimeFormatter.ofPattern("MM-dd-yyyy");
           date = LocalDate.from( f.parse(ctx.pbcoreDescriptionDocument.pbcoreAssetDate[l].text) );
         }
@@ -508,7 +314,7 @@ if(ctx.pbcoreDescriptionDocument.pbcorePublisher != null && ctx.pbcoreDescriptio
 
 // uniq the people list
 if(ctx.people != null && ctx.people.length > 0){
-  ctx.people = ctx.people.stream().distinct().collect(Collectors.toList())
+  ctx.people = ctx.people.stream().distinct().collect(Collectors.toList());
 }
 
 

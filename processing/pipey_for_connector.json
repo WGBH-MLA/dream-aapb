@@ -1,0 +1,33 @@
+{
+  "description": "run ingest for connector",
+  "processors": [
+    {
+      "attachment": {
+        "field": "_attachment",
+        "remove_binary": true
+      }
+    },
+    {
+      "json": {
+        "field": "attachment.content",
+        "add_to_root": true
+      }
+    },
+    {
+      "remove": {
+        "field": ["attachment"],
+        "ignore_missing": true
+      }
+    },
+    {
+      "pipeline": {
+        "name": "search-default-ingestion"
+      }
+    },
+    {
+      "pipeline": {
+        "name": "aapb-ovenlike-ingest"
+      }
+    }
+  ]
+}
