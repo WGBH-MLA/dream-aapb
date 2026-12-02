@@ -4,24 +4,17 @@ import LayoutSearch from "../components/LayoutSearch"
 import TVMenu from "../components/TVMenu"
 
 import { exhibitToTVProgram, collectionToTVProgram } from "../utils/toTVProgram"
-import { getCollections, getExhibits, getFeatured, getLatestBlogPosts } from "../utils/fetch"
+import { getCollections, getExhibits, getLatestBlogPosts } from "../utils/fetch"
 
 export const loader = async () => {
-  let radio_and_tv = await getCollections("order=random")
-  let featured_collections = await getFeatured()
+  let collections = await getCollections("order=random")
   let exhibits = await getExhibits("order=random")
   let blog_posts = await getLatestBlogPosts()
 
-  if(radio_and_tv){
-    radio_and_tv = radio_and_tv.map((collection) => collectionToTVProgram(collection) )
+  if(collections){
+    collections = collections.map((collection) => collectionToTVProgram(collection) )
   } else {
-    radio_and_tv = []
-  }
-
-  if(featured_collections){
-    featured_collections = featured_collections.map((collection) => collectionToTVProgram(collection) )
-  } else {
-    featured_collections = []
+    collections = []
   }
   if(exhibits) {
     exhibits = exhibits.map((exhibit) => exhibitToTVProgram(exhibit) )
@@ -30,8 +23,7 @@ export const loader = async () => {
   }
 
   let data = {
-    radio_and_tv: radio_and_tv,
-    featured_collections: featured_collections,
+    collections: collections,
     exhibits: exhibits,
     blog_posts: blog_posts,
     esIndex: process.env.ES_INDEX,
@@ -89,17 +81,12 @@ export default function Index() {
         />
       </div>
       <div className='body-container'>
-        <TVMenu title="Featured Collections" programs={ data.featured_collections } showDesc={true} />
-        <TVMenu title="Program Collections" programs={ data.radio_and_tv } seeAllURL="/program-collections" />
+        <TVMenu title="Collections" programs={ data.collections } seeAllURL="/collections" />
         <TVMenu title="Exhibits" programs={ data.exhibits } seeAllURL="/exhibits" />
-        <TVMenu title="Stations and Organizations" programs={ data.radio_and_tv } seeAllURL="/stations-organizations-collections" />
       </div>
        <div className="body-container">
         <a href="/organizations">
           <img src="/homepage-map.png" className="map-image" />
-        </a>
-        <a href="https://fixitplus.americanarchive.org/" target="_blank" rel="noopener noreferrer">
-          <img src="/homepage-fixit.png" className="fixit-image" />
         </a>
         <div className="blog-posts-outer">
           <h2>Blog</h2>

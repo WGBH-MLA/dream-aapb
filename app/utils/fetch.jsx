@@ -1,14 +1,19 @@
-export async function getExhibits(options = "") {
-  return await safeGetWagData(process.env.AAPB_API_URL, `/exhibits/?${options}`)
-}
-
 export async function getCollections(options = "") {
   return await safeGetWagData(process.env.AAPB_API_URL, `/collections/?${options}`)
 }
 
-export async function getFeatured() {
+export async function getExhibits(options = "") {
+  return await safeGetWagData(process.env.AAPB_API_URL, `/exhibits/?${options}`)
+}
+
+export async function getFeaturedCollections() {
   return await safeGetWagData(process.env.AAPB_API_URL, `/collections/?limit=3&order=random`)
 }
+
+export async function getFeaturedExhibits() {
+  return await safeGetWagData(process.env.AAPB_API_URL, `/exhibits/?limit=3&order=random`)
+}
+
 
 export async function getPageBySlug(type, slug) {
   let wagHost = process.env.AAPB_API_URL
