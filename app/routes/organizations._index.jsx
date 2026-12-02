@@ -63,8 +63,8 @@ export default function Organizations() {
   return (
     <div className="body-container">
       <SummaryBox
-        title="Participating Organizations"
-        text="Learn about the history, significant productions, and archive contributions of more than 200 public media stations and archives. View all participating organizations."
+        title="Contributing Organizations"
+        text="Learn about the history, significant productions, and the archival contributions of public media stations and archives."
       />
 
       <div className="mappy-container marbot">

@@ -60,7 +60,7 @@ export default function OrganizationShow() {
     <>
       <div className="body-container">
         <a className="back-link-nav" href="/organizations">&lt; Back to Organizations</a>
-        <BarTitle title="Participating Organizations" />
+        <BarTitle title="Contributing Organizations" />
       </div>
 
       <div className="skinny-body-container org-page">

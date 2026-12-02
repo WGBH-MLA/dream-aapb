@@ -266,11 +266,11 @@ div.body-container .back-link-nav {
 ul.blank-list {
   display: block;
   list-style: none;
-  padding-left: 0;
 }
 
 ul.blank-list li {
   display: block;
+  margin-left: 3.8em;
 }
 
 span.side-box {
@@ -363,29 +363,7 @@ div.skinny-body-container {
   margin-left: 10%;
   text-align: left;
 }
-/*
-div.skinny-body-container h3 {
-  font-weight: 700;
-  width: 80%;
-  margin-left: 13.5%;
-  margin-top: 2em;
-}
 
-div.skinny-body-container p {
-  font-size: 0.80em;
-  width: 95%;
-}
-*/
-/*div.skinny-body-container ul {
-  width: 80%;
-  margin-left: 8%;
-  margin-bottom: 2em;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  font-size: 0.8em;
-}
-*/
 div.skinny-body-container div.blue-box h3 {
   text-align: left;
 }
@@ -595,14 +573,14 @@ div.social-icon img {
 
 div.welcome-video-container {
   margin-top: 2em;
-  text-align: left;
   width: 100%;
   border: none;
 }
 
 div.welcome-video-container iframe {
-  width: 100%;
-  height: 100%;
+  width: 85%;
+  height: 85%;
+  margin-left: 4em;
   aspect-ratio: 16 / 9;
   display: block;
   border-radius: .1em;
@@ -775,7 +753,8 @@ div.newsletter-signup input[type="button"] {
 img.map-image {
   object-fit: contain;
   width: 85%;
-  margin-left: 8rem;
+  margin-left: 5rem;
+  margin-top: 2em;
   border-radius: 6px;
 }
 
@@ -790,12 +769,11 @@ div.mappy-container {
 }
 
 img.fixit-image {
+  display: block;
   object-fit: contain;
-  margin-left: 15rem;
-  margin-top: 8rem;
-  margin-bottom: 8rem;
-  width: 75%;
-  height: 98%;
+  margin: 2rem auto;
+  width: 55%;
+  height: auto;
   border-radius: 6px;
 }
 
@@ -1088,25 +1066,9 @@ h2.bar-title, div.summary-box-container h2 {
   width: auto;
 }
 
-/*summary box*/
-div.summary-box-container {
-  margin-bottom: 4em;
-  display: block;
-  overflow-x: hidden;
-}
-
-div.summary-box-container h2 {
-  background-color: #292A72;
-  color: #fff;
-  position: relative;
-  padding: 18px 32px;
-  width: 100%;
-  font-size: 2em;
-}
-
-
 div.summary-box {
   margin-top: 2em;
+  margin-bottom: 2em;
 }
 
 div.summary-box-text {
@@ -1258,36 +1220,40 @@ div.pull-quote-group-bubble.fill {
 }
 
 .faq-answer li {
-  font-size: 1rem;
+  font-size: 1.3rem;
 }
 
-/*council and committee images*/
+/* advisory council */
 .img-circle {
   width: 150px;
   height: 150px;
-  border-radius: 50%;
   object-fit: cover;
-  margin-right: 1em;
-  margin-bottom: -1em;
+  flex-shrink: 0;
+  margin: 0;
 }
 
 .expand-btn {
   background: #EEEDFE;
   color: #3C3489;
   border: none;
-  border-radius: 20px;
   padding: 6px 18px;
   font-size: 13px;
   cursor: pointer;
-  margin-top: 0.5rem;
-  margin-right: 1.1rem;
+}
+
+.expand-btn:hover,
+.expand-btn:focus-visible {
+  background: #DDDBFB;
 }
 
 .council-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 2rem;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  grid-auto-flow: dense;
+  gap: 1rem;
   margin-top: 2rem;
+  margin-left: 4rem;
+  width: 90%;
 }
 
 .member-card {
@@ -1297,21 +1263,51 @@ div.pull-quote-group-bubble.fill {
   text-align: center;
 }
 
-.member-bio {
-  text-align: left;
-  width: 100%;
-  margin-top: 0.5rem;
-  font-size: 15px;
+.member-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
 }
 
 .member-card h3 {
   font-size: 15px;
-  margin-right: 5em;
+  margin: 0;
+}
+
+.member-bio {
+  text-align: left;
+  font-size: 15px;
+  line-height: 1.6;
+  max-width: 65ch;
+}
+
+.member-bio p { 
+  margin: 0 0 1em; 
+}
+
+.member-card.is-open {
+  grid-column: 1 / -1;
+  flex-direction: row;
+  align-items: flex-start;
+  text-align: left;
+  gap: 2rem;
+  padding: 1.5rem;
+  background: #F7F7FD;
+}
+.member-card.is-open .member-header {
+  align-items: center;
+  width: 200px;
+  flex-shrink: 0;
+}
+.member-card.is-open .member-header h3 { 
+  text-align: center; 
 }
 
 /*contribute list*/
 
 div.contribute-list ul {
+  font-size: 20px;
   margin-bottom: 2em;
   margin-top: 1em;
   list-style-type: none;
@@ -1329,14 +1325,16 @@ div.contribute-list ul li {
 
 div.contribute-list ul li svg {
   flex-shrink: 0;
+  margin-left: 4em;
 }
 
 /*bullet-list*/
 
 ul.bullet-list {
+  font-size: 20px;
   margin-top: 1em;
   margin-bottom: 2em;
-  padding-left: 2em;
+  padding-left: 7em;
 }
 
 ul.collections-list li {
@@ -1482,12 +1480,13 @@ div.blog-posts-container {
   display: flex;
   flex-direction: row;
   gap: 1em;
-  margin-left: 7em;
+  margin-left: 5em;
 }
 
 div.blog-posts-outer h2 {
   margin-bottom: 1em;
-  margin-left: 4.5em;
+  margin-top: 4em;
+  margin-left: 3em;
 }
 
 div.blog-post-item {
@@ -1671,7 +1670,7 @@ div.related-records div.nice-item h2 {
 }
 
 .catalog-alert-box {
-  margin: 25px 25px 35px ;
+  margin: 25px 25px 35px;
   padding: 19px;
   background-color: #f2f2f2;
   display: flow-root;
@@ -2594,9 +2593,11 @@ div.nice-item div.show-thumbnail img {
 }
 
 div.skinny-body-container h2 {
-  font-size: 1.2em;
+  font-size: 1em;
   font-weight: 700;
-  margin-left: 3em;
+  margin-left: 3.7em;
+  margin-bottom: 1em;
+  margin-top: 2em;
 }
 
 div.page-container div.sidey-body-container.exhibit-title {
@@ -3263,7 +3264,6 @@ a.america-250 div span {
   border-radius: 8px;
 }
 
-/* Targets <img> tags, <Thumbnail> wrappers, and nested thumbnail images */
 .carousel-card-media img {
   width: 100%;
   height: 100%;
@@ -3277,7 +3277,17 @@ a.america-250 div span {
   background: #2a2a2a;
 }
 
-/* Title Overlay with Bottom Gradient */
+.carousel-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.carousel-grid .carousel-card {
+  width: 100%;
+  flex: none;
+}
+
 .carousel-card-overlay {
   position: absolute;
   bottom: 0;
