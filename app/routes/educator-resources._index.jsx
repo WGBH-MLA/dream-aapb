@@ -1,33 +1,33 @@
 import SummaryBox from "../components/SummaryBox"
 import { useLoaderData } from 'react-router'
 import TVMenu from "../components/TVMenu"
-import { collectionToTVProgram } from "../utils/toTVProgram"
-import { getCollections, getFeatured } from "../utils/fetch"
+import { educatorResourcesToTVProgram } from "../utils/toTVProgram"
+import { getEducatorResources, getFeaturedEducatorResources } from "../utils/fetch"
 
 export const loader = async () => {
-  let collections = await getCollections("limit=9999")
-  let featured = await getFeatured()
-  let radio_and_tv = await getCollections("order=random")
+  let educator_resources = await getEducatorResources("limit=9999")
+  let featured = await getFeaturedEducatorResources("limit=3")
+  let radio_and_tv = await getEducatorResources("order=random")
 
   // console.log('lecto', collections)
   if (radio_and_tv) {
-    radio_and_tv = radio_and_tv.map((collection) => collectionToTVProgram(collection))
+    radio_and_tv = radio_and_tv.map((educator_resources) => educatorResourcesToTVProgram(educator_resources))
   }
   if (featured) {
-    featured = featured.map((collection) => collectionToTVProgram(collection))
+    featured = featured.map((educator_resources) => educatorResourcesToTVProgram(educator_resources))
   }
 
   let data
   data = {
-    featured_collections: featured,
-    collections,
+    featured_educator_resources: featured,
+    educator_resources,
     radio_and_tv,
   }
 
   return data
 }
 
-export default function Collections() {
+export default function EducatorResources() {
   let data = useLoaderData()
   return (
     <div className="body-container">
