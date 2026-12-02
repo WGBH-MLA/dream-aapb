@@ -1,6 +1,5 @@
-import { useEffect, useState } from "react"
+import { Fragment, useEffect, useState } from "react"
 import { useLoaderData, useSearchParams, useOutletContext, Link } from "react-router"
-
 import Accordion from "../components/Accordion"
 import VideoPlayer from "../components/VideoPlayer"
 import HeaderBar from "../components/HeaderBar"
@@ -225,13 +224,11 @@ export default function ShowRecord() {
     }
 
     if(notEmpty(record.pbcoreDescriptionDocument.pbcoreAssetType)){
-      // could technically be multiple
       assetTypes = <ShowBox key="assettypes" label="Asset Type" text={ record.pbcoreDescriptionDocument.pbcoreAssetType.map((pbat) => pbat.text).join(', ') } />
     }
 
     if(notEmpty(record.topics)){
-      // could technically be multiple
-      topics = <ShowBox key="topics" label="Topics" text={ record.topics.map((topic) => <Link key={ topic } to={ `/catalog?topics[]=${topic}` }>{topic}</Link> ) } />
+      topics = <ShowBox key="topics" label="Topics" text={ record.topics.map((topic, i) => <Fragment key={ topic }>{ i > 0 && '; ' }<Link to={ `/catalog?topics[]=${topic}` }>{topic}</Link></Fragment>) } />
     }
 
     let duration = record.duration()
@@ -239,18 +236,6 @@ export default function ShowRecord() {
       duration = <ShowBox key="duration" label="Duration" text={ duration } />
     }
 
-    // credits
-    // creators = record.creators()
-    // if(notEmpty(creators)){
-
-    //   creators = creators.map((pbc, i) => <ShowBox key={i} label={ pbc.creatorRole[0].text } text={ pbc.creator.text } />)
-    //   credits = (
-    //     <>
-    //       <div className="show-metadata-header">Creators</div>
-    //       { creators }
-    //     </>
-    //   )
-    // }
     function role(entity){
       if(entity){
         if(entity.creatorRole && entity.creatorRole[0]){
@@ -281,14 +266,8 @@ export default function ShowRecord() {
     }
 
     if(notEmpty(record.pbcoreDescriptionDocument.pbcoreCoverage)){
-      coverages = record.pbcoreDescriptionDocument.pbcoreCoverage.map((cov, i) => {
-        return (
-          <>
-            <div className="show-metadata-header">Locations</div>
-            <ShowBox key={i} label={ cov.coverageType.text } text={ cov.coverage.text } />
-          </>
+      coverages = record.pbcoreDescriptionDocument.pbcoreCoverage.map((cov, i) => <ShowBox key={i} label={ cov.coverageType.text } text={ cov.coverage.text } />
         )  
-      })
     }
 
     if(notEmpty(record.pbcoreDescriptionDocument.pbcoreIdentifier)){
