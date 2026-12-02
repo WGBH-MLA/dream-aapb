@@ -11,11 +11,11 @@ export default function ContributeContent() {
         <p><b>The American Archive of Public Broadcasting (AAPB)</b>, a collaboration between the Library of Congress and GBH, preserves and provides access to historically significant public media from across the United States and its territories. Since 2013, the AAPB has archived more than 300,000 programs and records from over 550 public broadcasting stations and producers, helping safeguard at-risk audiovisual history for future generations.</p>
         <p>Whether your materials are already digitized or still exist on physical media, we'd love to hear from you. We encourage stations to share both existing digital content and information about collections that may need preservation support and future digitization.</p>
 
-        <b><p>Submit Existing Digitized Materials</p></b>
+        <b><h2>Submit Existing Digitized Materials</h2></b>
         <p>Stations can contribute digitized public broadcasting content to the AAPB at no cost. No grant writing or complex application process is required.</p>
         <p>By contributing your station's digitized content, you can help ensure that historically significant programming is preserved and made accessible to researchers, educators, and the public.</p>
 
-        <p>Benefits of Participation include:</p>
+        <p>Benefits of participation include:</p>
 
         <div className="contribute-list">
           <ul>
@@ -51,7 +51,7 @@ export default function ContributeContent() {
             </li>
           </ul>
         </div>
-        <p><b>Tell Us About Your Physical Collections</b></p>
+        <h2><b>Tell Us About Your Physical Collections</b></h2>
         <p>
           Many stations still hold historically significant materials on tape, film, and other obsolete formats that are at risk of deterioration or loss. Even if your collections have not yet been digitized, we encourage you to share information about them with us.
         </p>
@@ -70,7 +70,7 @@ export default function ContributeContent() {
           <b>Contact:</b> For any questions about working with the American Archive of Public Broadcasting you can email: <a href="mailto:aapb_submissions@wgbh.org">aapb_submissions@wgbh.org</a>
         </p>
 
-        <p><b>Learn More About the AAPB and the Digital Preservation Project</b></p>
+        <h2><b>Learn More About the AAPB and the Digital Preservation Project</b></h2>
 
         <BigLink
           url="https://www.mellon.org/grant-story/reel-talk-saving-americas-public-media"

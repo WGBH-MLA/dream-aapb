@@ -2,19 +2,23 @@ import { useState } from 'react'
 import { useLoaderData } from 'react-router'
 import TVMenu from "../components/TVMenu"
 import SummaryBox from "../components/SummaryBox"
-import randomThumb from "../utils/randomThumb"
-import randomRecords from "../utils/randomRecords"
 import { exhibitToTVProgram } from "../utils/toTVProgram"
-import { getExhibits } from "../utils/fetch"
+import { getExhibits, getFeaturedExhibits } from "../utils/fetch"
 
 export const loader = async () => {
+  let exhibits = await getExhibits("limit=9999")
+  let featured = await getFeaturedExhibits ()
   let radio_and_tv = await getExhibits("order=random")
   if (radio_and_tv) {
     radio_and_tv = radio_and_tv.map((exhibit) => exhibitToTVProgram(exhibit))
   }
-  
+  if (featured) {
+      featured = featured.map((exhibit) => exhibitToTVProgram(exhibit))
+  }
   let data
   data = {
+    featured_exhibits: featured,
+    exhibits,
     radio_and_tv,
   }
 

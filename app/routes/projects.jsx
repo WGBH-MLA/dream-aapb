@@ -6,43 +6,54 @@ export default function Projects() {
   return (
     <div className="body-container">
       <a className="back-link-nav" href="/about">&lt; About the AAPB</a>
-      <BarTitle title="Projects" />
-      <p>"Our vision is to to preserve and make accessible significant historical content created by public media, and to coordinate a national effort to save at-risk public media before its content is lost to posterity. We're fulfilling our vision through several exciting grant projects."</p> 
-      <h3>The American Archive of Public Broadcasting: From Repository to Resource</h3>
-      <p>In June 2019, The Andrew W. Mellon Foundation awarded GBH a grant to enhance usability of the American Archive of Public Broadcasting. The grant will support a two-pronged effort to make the AAPB a better resource for researchers, educators, academics and the public. The AAPB will work with Brandeis University’s Lab for Linguistics and Computation, which uses machine learning and artificial intelligence to develop open-source tools and workflows, to capture detailed metadata from AAPB radio and television programs. <a href="/about-the-american-archive/projects/mellon2">Read more about the Mellon project.</a>.</p>
-      <h3>The Public Broadcasting Preservation Fellowship</h3>
-      <p>The Public Broadcasting Preservation Fellowship (PBPF), funded by the Institute of Museum and Library Services, supports ten graduate student fellows at University of North Carolina, San Jose State University, Clayton State University, University of Missouri, and University of Oklahoma in digitizing at-risk materials at public media organizations around the country. Host sites include the Center for Asian American Media, Georgia Public Broadcasting, WUNC, the Oklahoma Educational Television Authority, and KOPN Community Radio. Contents digitized by the fellows will be preserved in the American Archive of Public Broadcasting. The grant also supports participating universities in developing long-term programs around audiovisual preservation and ongoing partnerships with their local public media stations. <a href="/about-the-american-archive/projects/pbpf">Read more about the PBPF project</a>.</p>
-      <h3>The American Archive of Public Broadcasting</h3>
-      <p>In June 2017, the Andrew W. Mellon Foundation awarded GBH a grant to support the American Archive of Public Broadcasting. GBH is using these grant funds to build technical capacity for the intake of new content, develop collaborative initiatives, build training and support services for AAPB contributors, and foster scholarly use and enhanced public access for the collection. <a href="/about-the-american-archive/projects/mellon">Read more about the Mellon project</a>.</p>
-      <h3>PBCore Development and Training Project</h3>
-      <p>In 2016, the National Endowment for the Humanities (NEH) awarded GBH a Preservation and Access Research and Development grant to pursue the PBCore Development and Training Project. Short for “Public Broadcasting Metadata Dictionary,” PBCore is a metadata schema – a standard for organizing information – for the management of public media and audiovisual collections in the United States. GBH will use the grant funds to develop tools, methodologies and training workshops to make PBCore more accessible to archivists and public media organizations over the course of this 27-month project. <a href="/about-the-american-archive/projects/pbcore">Read more about the PBCore Development and Training Project</a>.</p>
-      <h3>PBS NewsHour Digitization Project</h3>
-      <p>GBH, the Library of Congress, WETA, and NewsHour Productions, LLC are collaborating to digitize, preserve, and allow public access via the AAPB to 32 years of <em>PBS NewsHour</em>’s predecessor programs, including <em>The Robert MacNeil Report</em>, <em>The MacNeil/Lehrer Report</em>, <em>The MacNeil/Lehrer NewsHour</em>, and <em>The NewsHour with Jim Lehrer</em>. The project is generously funded by CLIR. <a href="/about-the-american-archive/projects/newshour"> Read more about the PBS NewsHour Digitization Project</a>.</p>
-      <h3>Improving Access to Time-Based Media through Crowdsourcing and Machine Learning Project</h3>
-      <p>Funded by the IMLS, GBH and Pop Up Archive are combining technological and social approaches for metadata creation by using computational tools and engaging the public through crowdsourcing games. <a href="/about-the-american-archive/projects/transcript-project"> Read more about the Crowdsourcing and Machine Learning Project</a>.</p>
-      <h3>AAPB National Digital Stewardship Residency Project</h3>
-      <p>In April of 2015, GBH was awarded a Laura Bush 21st Century grant by the Institute of Museum and Library Services (IMLS) to develop a National Digital Stewardship Residency program focused specifically on the area of digital audiovisual preservation in the realm of public media. <a href="/about-the-american-archive/projects/ndsr">Read more about the AAPB NDSR Project</a>.</p>
-      <h3>National Educational Television (NET) Collection Catalog Project</h3>
-      <p>The Council on Library and Information Resources (CLIR) awarded GBH and the Library of Congress a Cataloging Hidden Special Collections and Archives grant to lead the NET Collection Catalog Project. This project will involve the creation of a national catalog of records to provide robust descriptions of programs distributed by NET (1952-1972). <a href="/about-the-american-archive/projects/net-catalog">Read more about the NET Collection Catalog Project</a>.</p>
-      <h3>American Archive Permanent Entity Grant</h3>
-      <p>Funded by the Corporation for Public Broadcasting, this grant funded the development of the American Archive of Public Broadcasting through a collaboration between GBH and the Library of Congress. <a href="/about-the-american-archive/projects/permanent-entity"> Read more about the Permanent Entity Grant</a>.</p>
-      
-      <SummaryBox title="Funding" text="The American Archive of Public Broadcasting is generously supported by the following organizations:" />
-      <h3>Corporation for Public Broadcasting</h3>
+      <BarTitle title="Projects and Funding"></BarTitle>
+      <div className="skinny-body-container">
+      <p>The American Archive of Public Broadcasting (AAPB) is made possible through the generous support of foundations, federal agencies, and institutional partners. Their investments have enabled GBH and the Library of Congress to preserve historically significant public media, expand access to the collection, and develop new tools and resources for researchers, educators, and the public.</p>
+      <h2>Our Funders and Supporters</h2>
+      <p><b>Corporation for Public Broadcasting (CPB)</b></p>
       <p className="marbot"><img src="https://s3.amazonaws.com/americanarchive.org/org-logos/cpb_logo.png" alt="CPB Logo Image" /> </p>
-      <p>The Corporation for Public Broadcasting (CPB) promotes the growth and development of public media in communities throughout America. CPB provided funding for the American Archive Pilot Project, the American Archive Content Inventory Project, and the American Archive Digitization Project. Upon selecting GBH and the Library of Congress as the permanent stewards of the American Archive of Public Broadcasting, CPB awarded these organizations a two-year grant to complete the digitization project, accession and ingest the AAPB collection into the Library&#39;s systems, develop a website for public access, and develop policies for sustaining the initiative and growing the collection.</p>
-      <h3 id="council-on-library-and-information-resources">Council on Library and Information Resources</h3>
-      <p className="marbot"><img src="https://s3.amazonaws.com/americanarchive.org/org-logos/clir_logo.png" alt="CLIR Logo Image" /> The Council on Library and Information Resources (CLIR) awarded GBH in collaboration with the Library of Congress a Cataloging Hidden Special Collections and Archives grant to lead the National Educational Television (NET) Collection Catalog Project, the first project to build upon the American Archive of Public Broadcasting initiative. This project will involve the creation of a national catalog of records to provide robust descriptions of programs distributed by NET (1952-1972), comprising the earliest public television content.</p>
-      <h3 id="institute-of-museum-and-library-services">Institute of Museum and Library Services</h3>
-      <p className="marbot"><img src="https://s3.amazonaws.com/americanarchive.org/org-logos/imls_logo.png" alt="IMLS Logo Image" /> The Institute of Museum and Library Services is the primary source of federal support for the nation’s 123,000 libraries and 35,000 museums. Our mission is to inspire libraries and museums to advance innovation, lifelong learning, and cultural and civic engagement. Our grant making, policy development, and research help libraries and museums deliver valuable services that make it possible for communities and individuals to thrive.</p>
-      <p className="marbot">The Laura Bush 21st Century Librarian Program supports projects to recruit and educate the next generation of librarians, faculty, and library leaders; and to support early career research. It also assists in the professional development of librarians and library staff.</p>
-      <h3 id="the-andrew-w-mellon-foundation">The Andrew W. Mellon Foundation</h3>
-      <p className="marbot"><img src="https://s3.amazonaws.com/americanarchive.org/org-logos/mellon_logo.png" alt="Mellon Logo Image" /> Founded in 1969, the Andrew W. Mellon Foundation endeavors to strengthen, promote, and, where necessary, defend the contributions of the humanities and the arts to human flourishing and to the well-being of diverse and democratic societies by supporting exemplary institutions of higher education and culture as they renew and provide access to an invaluable heritage of ambitious, path-breaking work. Additional information is available at <a href="https://www.mellon.org">www.mellon.org</a>.</p>
-      <h3 id="national-endowment-for-the-humanities">National Endowment for the Humanities</h3>
-      <p className="marbot"><img src="https://s3.amazonaws.com/americanarchive.org/org-logos/neh_logo.jpg" alt="NEH Logo Image" /> Created in 1965 as an independent federal agency, the National Endowment for the Humanities supports research and learning in history, literature, philosophy, and other areas of the humanities by funding selected, peer-reviewed proposals from around the nation. Additional information about the National Endowment for the Humanities and its grant programs is available at: www.neh.gov.</p>
+      <p>CPB provided foundational support for the American Archive of Public Broadcasting, including its pilot, content inventory, digitization, and permanent establishment. Its support enabled GBH and the Library of Congress to become the permanent stewards of the AAPB and establish the infrastructure for a national public media archive.</p>
+      <p><b>The Andrew W. Mellon Foundation</b></p>
+      <p className="marbot"><img src="https://s3.amazonaws.com/americanarchive.org/org-logos/mellon_logo.png" alt="Mellon Logo Image" /> </p>
+      <p>Mellon has been a major supporter of the AAPB, funding initiatives to expand the collection, strengthen archival infrastructure, improve discoverability, and develop new ways for researchers and the public to engage with historical public media.</p>
+      <p><b>Institute of Museum and Library Services (IMLS)</b></p>
+      <p className="marbot"><img src="https://s3.amazonaws.com/americanarchive.org/org-logos/imls_logo.png" alt="IMLS Logo Image" /> </p>
+      <p>IMLS has supported projects advancing audiovisual preservation, digital stewardship, and professional training, including the Public Broadcasting Preservation Fellowship and the National Digital Stewardship Residency. Its Laura Bush 21st Century Librarian Program has helped develop the next generation of audiovisual archivists and preservation professionals.</p>
+      <p><b>National Endowment for the Humanities (NEH)</b></p>
+      <p className="marbot"><img src="https://s3.amazonaws.com/americanarchive.org/org-logos/neh_logo.jpg" alt="NEH Logo Image" /> </p>
+      <p>NEH has supported the development and training of PBCore, the metadata standard used to describe and manage public media and audiovisual collections, helping strengthen archival practices across the field.</p>
+      <p><b>Council on Library and Information Resources (CLIR)</b></p>
+      <p className="marbot"><img src="https://s3.amazonaws.com/americanarchive.org/org-logos/clir_logo.png" alt="CLIR Logo Image" /> </p>
+      <p>CLIR has supported the National Educational Television (NET) Collection Catalog Project and the PBS NewsHour Digitization Project, helping preserve and improve access to historically significant public television collections.</p>       
+      <h2>Selected Projects and Initiatives</h2>
+      <p>Over the years, these grants and partnerships have supported a range of projects that have expanded the AAPB's collection, strengthened preservation practices, and made public media more accessible.</p>
+      <ul className="bullet-list">
+      <li><b>The American Archive Digitization Project: </b>Established the foundation for a national archive of public broadcasting, bringing together significant historical radio and television collections from across the country.
+      </li>
+      <li><b>AAPB Collection Expansion and Access: </b>Mellon-supported initiatives have expanded the collection, strengthened the infrastructure for ingesting new materials, and improved access for researchers, educators, and the public.
+      </li>
+      <li><b>From Repository to Resource: </b>Mellon-funded initiative exploring machine learning and computational approaches to enrich metadata and improve discovery of audiovisual collections.
+      </li>
+      <li><b>Low-Resource Language Identification Project: </b>Mellon-funded collaboration with Brandeis University to develop tools for identifying spoken languages, including Indigenous and low-resource languages such as Samoan and Yupik, in AAPB recordings.
+      </li>
+      <li><b>Public Broadcasting Preservation Fellowship: </b>An IMLS-funded program supporting graduate students and public media organizations in digitizing at-risk audiovisual materials and developing long-term preservation capacity.
+      </li>
+      <li><b>PBS NewsHour Digitization Project: </b>A CLIR-funded collaboration among GBH, the Library of Congress, WETA, and NewsHour Productions to digitize and provide access to 32 years of predecessor programs.
+      </li>
+      <li><b>National Educational Television (NET) Collection Catalog Project: </b>A CLIR-funded initiative to create a national catalog of programs distributed by NET between 1952 and 1972.
+      </li>
+      <li><b>PBCore Development and Training Project: </b>An NEH-funded initiative to develop tools, methodologies, and training to support the use of PBCore across the public media and archival communities.
+      </li>
+      <li><b>Crowdsourcing and Machine Learning Project: </b>An IMLS-funded collaboration with Pop Up Archive that explored computational tools and public participation to improve audiovisual metadata.
+      </li>
+      <li><b>National Digital Stewardship Residency: </b>An IMLS-funded initiative to develop professional training in digital audiovisual preservation for public media collections.
+      </li></ul>
+      <h2>Continuing the Work</h2>
+      <p>The AAPB's work extends beyond any single grant or digitization initiative. In partnership with public media organizations, archives, universities, and cultural institutions, GBH and the Library of Congress continue to preserve historically significant public broadcasting, expand the collection, improve discovery, and make this remarkable record of American history and culture accessible for future generations.</p>
+      </div>
       <div className="skinnier-content">
         <LinkBankFooter />
       </div>
-    </div>
+      </div>
   )
 }

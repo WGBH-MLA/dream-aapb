@@ -70,7 +70,7 @@ const faqs = [
       <>
         <p>The AAPB website provides free online access to more than 100,000 radio and television programs for research, educational, and informational use.</p>
         <p>Users can also search across more than 2.5 million metadata records, which include:</p>
-        <ul>
+        <ul className="bullet-list">
           <li>digitized items available online</li>
           <li>digitized items accessible only on-site at GBH or the Library of Congress</li>
           <li>materials held by public media organizations nationwide, many of which have not yet been digitized</li>

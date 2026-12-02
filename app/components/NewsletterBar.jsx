@@ -7,7 +7,7 @@ export default function NewsletterBar(props){
   return (
     <div className="newsletter-bar">
       <div>
-        Join the AAPB mailing list.
+        Subscribe to the AAPB Newsletter.
       </div>
       <div>
         <input onChange={ (e) => setEmail(e.target.value) } placeholder="Enter your email address" type="text" />

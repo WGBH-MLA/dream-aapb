@@ -5,7 +5,7 @@ import { exhibitToTVProgram } from "../utils/toTVProgram"
 import { getExhibits } from "../utils/fetch"
 
 export const loader = async () => {
-  let exhibits = await getExhibits()
+  let exhibits = await getExhibits("order=title")
   let programs = []
   if(exhibits){
     programs = exhibits.map((exhibit) => exhibitToTVProgram(exhibit) )
