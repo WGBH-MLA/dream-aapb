@@ -137,6 +137,29 @@ function CustomSearchBox(props) {
 export default function Catalog() {
   const data = useLoaderData()
 
+
+  // useEffect(() => {
+  //   var target = document.querySelector('#my-element')
+  //   var observer = new IntersectionObserver((entries) => {
+  //     entries.forEach(entry => {
+  //       if (entry.isIntersecting) {
+  //         // Element is now within 200px of the viewport (or inside it)
+  //         console.log('Within 200px buffer!')
+  //       } else {
+  //         // Element is MORE than 200px outside the viewport
+  //         console.log('More than 200px outside viewport!')
+  //       }
+  //     })
+  //   }, {
+  //     root: null,
+  //     rootMargin: '200px 0px 200px 0px',
+  //     threshold: 0 // Trigger as soon as 1px crosses the 200px boundary
+  //   })
+
+  //   observer.observe(target)
+
+  // }, [])
+
   // include transcript in search or not
   const [searchSet, setSearchSet] = useState(SearchSubsets.BOTH)
   // which querying style are we using
@@ -641,7 +664,7 @@ export default function Catalog() {
       >
         <div id="mobile-sidebar-toggler" onClick={ () => handleHideSearchy(!hideSearchy) }>
           { mobileSidebarToggler }
-          <span>{ toggleMessage } Search UI</span>
+          <span>{ toggleMessage } Search UI</span>  
         </div>
 
         <div className="top-search-bar bmarleft smarbot smarright">

@@ -42,36 +42,34 @@ export default function Thumbnail(props) {
       }
     }
 
+    // load thumbnails when they're near the viewport
     useEffect(() => {
+      var target = document.getElementById(props.guid)
+      var observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if(exists === UNKNOWN){
+            // do we know about it yet
+            if (entry.isIntersecting) {
+              // is it touching the viewport + 200px?
 
-      // dont run in ssr
-      if (typeof window !== "undefined") {
-        if(exists === UNKNOWN){
-          let ele = document.getElementById(props.guid)
-          if( checkVisible(ele) ){
-            fetch(url, {method: "HEAD"}).then((resp) => {
-              setExists(resp.ok ? EXIST : NOTEXIST)
-            }).catch((err) => {
-              setExists(NOTEXIST)
-            })
+              // check if the file exists
+              fetch(url, {method: "HEAD"}).then((resp) => {
+                setExists(resp.ok ? EXIST : NOTEXIST)
+              }).catch((err) => {
+                setExists(NOTEXIST)
+              })     
+            }
           }
 
-          window.addEventListener('scrollend', function () {
+        })
+      }, {
+        root: null,
+        rootMargin: "200px 0px 200px 0px",
+        threshold: 0
+      })
 
-            if(exists === UNKNOWN){
-              let ele = document.getElementById(props.guid)
-              if( checkVisible(ele) ){
-                fetch(url, {method: "HEAD"}).then((resp) => {
-                  setExists(resp.ok ? EXIST : NOTEXIST)
-                }).catch((err) => {
-                  setExists(NOTEXIST)
-                })
+      observer.observe(target)
 
-              }
-            }
-          })
-        }
-      }
     }, [])
   }
 
