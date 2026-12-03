@@ -1,5 +1,5 @@
 import { encode } from "html-entities"
-import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect, useRef, useMemo } from 'react'
 import { useLoaderData, useSearchParams } from 'react-router'
 import Searchkit from "searchkit"
 import Client from '@searchkit/instantsearch-client'
@@ -365,11 +365,8 @@ export default function Catalog() {
 // each fcollection has count, value, label
 
   const prettyCollections = (attributes) => {
-    // console.log( 'ummm', attributes )
-
     attributes = attributes.map((attribute) => {
-      // console.log( 'attribute', attribute )
-      // console.log( 'honking', data.collections.forEach((honk) => console.log( 'honk!!', honk.meta.slug )) )
+      // pretty collection labels will not work unless ov-wag is reachable
       let thisCollection = data.collections.find((coll) => coll.meta.slug == attribute.label )
       if(thisCollection){
         attribute.label = thisCollection.meta.slug
@@ -384,8 +381,6 @@ export default function Catalog() {
   const onlyUnique = (value, index, array) => {
     return array.indexOf(value) === index
   }
-
-  // createquotyquyery???
 
   let currentRefinementsClasses, showRefinementButtonText
   if(!showingRefinements){
@@ -426,20 +421,7 @@ export default function Catalog() {
       apiKey: data.apiKey
     },
     search_settings: {
-      // runtime_mappings: {
-      //   asset: {
-      //     type: "lookup",
-      //     target_index: data.esIndex,
-      //     input_field: "guid",
-      //     target_field: "guid",
-      //     // cant get nested fields in runtime lookuip
-      //     fetch_fields: ["title", "producing_org", "media_type"]
-      //   },
-
-      // },
-
-      // highlight_attributes: ["pbcoreDescriptionDocument.pbcoreTitle.text"],
-
+      // search em all
       search_attributes: [
         // "guid",
         // "genres"
@@ -470,42 +452,12 @@ export default function Catalog() {
       // ],
 
       facet_attributes: [
-        // { 
-        //   attribute: "pbcoreDescriptionDocument.pbcoreInstantiation.instantiationAnnotation.text", 
-        //   field: "text", 
-        //   type: "string",
-        //   nestedPath: "pbcoreDescriptionDocument.pbcoreInstantiation.instantiationAnnotation"
-        // },
-        // { 
-        //   attribute: "pbcoreDescriptionDocument.pbcoreInstantiation.instantiationAnnotation.annotationType.text",
-        //   field: "text", 
-        //   type: "string",
-        //   nestedPath: "pbcoreDescriptionDocument.pbcoreInstantiation.instantiationAnnotation"
-        // },
-        // { 
-        //   attribute: "pbcoreDescriptionDocument.pbcoreAssetDate.text", 
-        //   field: "text",
-        //   type: "string",
-        //   nestedPath: "pbcoreDescriptionDocument.pbcoreAssetDate"
-        // },
-        // { 
-        //   attribute: "pbcoreDescriptionDocument.pbcoreGenre.text", 
-        //   field: "text",
-        //   type: "string",
-        //   nestedPath: "pbcoreDescriptionDocument.pbcoreGenre"
-        // },
         { 
           attribute: "pbcoreDescriptionDocument.pbcoreAssetType.text", 
           field: "text",
           type: "string",
           nestedPath: "pbcoreDescriptionDocument.pbcoreAssetType"
         },
-        // { 
-        //   attribute: "pbcoreDescriptionDocument.pbcoreDescription.text", 
-        //   field: "text",
-        //   type: "string",
-        //   nestedPath: "pbcoreDescriptionDocument.pbcoreDescription"
-        // },        
         // derived
         { 
           attribute: "producing_org", 
@@ -606,59 +558,60 @@ export default function Catalog() {
   }
 
   const sk = new Searchkit(config)
+  const searchClient = useMemo(() => {
+    return Client(sk, {
+      hooks: {
+        beforeSearch: async (searchRequests) => {
+          // add request to  main query request to get query doc count
 
-  const searchClient = Client(sk, {
-    hooks: {
-      beforeSearch: async (searchRequests) => {
-        // add request to  main query request to get query doc count
+          // get main query resuest
+          const request = searchRequests[0]
+          const activeQuery = request?.body?.query || { match_all: {} };
 
-        // get main query resuest
-        const request = searchRequests[0]
-        const activeQuery = request?.body?.query || { match_all: {} };
-
-        const countRequest = {
-          body: {
-            query: activeQuery,
-            size: 0,
-            track_total_hits: true
+          const countRequest = {
+            body: {
+              query: activeQuery,
+              size: 0,
+              track_total_hits: true
+            }
           }
+
+          // add in count request to be processed too
+          return [...searchRequests, countRequest];
+        },
+        afterSearch: async (searchRequests, searchResponses) => {
+          // record doc count to state and then proceed with normal search
+
+          // oops there it is
+          const countResponse = searchResponses.pop()
+          if (countResponse && countResponse.hits) {
+            setCount(countResponse.hits.total.value)
+          }
+
+          // return this continue main query normally
+          return searchResponses
+        },
+      },
+
+      getQuery: (query, search_attributes) => {
+        let queryHash
+        if(searchMode === SearchModes.ORIGINAL){
+          queryHash = originalSearch(query, customQuery, search_attributes, searchSet)
+        } else if(searchMode === SearchModes.MULTIMATCH) {
+          queryHash = multimatchSearch(query, customQuery, search_attributes, searchSet)
+        } else if(searchMode === SearchModes.DISMAX){
+          queryHash = dismaxSearch(query, customQuery, search_attributes, searchSet)
+        } else if(searchMode === SearchModes.POSH){
+          queryHash = poshSearch(query, customQuery, search_attributes, searchSet)
+        } else if(searchMode === SearchModes.BOOSTY){
+          queryHash = boostySearch(query, customQuery, search_attributes, searchSet)
         }
 
-        // add in count request to be processed too
-        return [...searchRequests, countRequest];
-      },
-      afterSearch: async (searchRequests, searchResponses) => {
-        // record doc count to state and then proceed with normal search
-
-        // oops there it is
-        const countResponse = searchResponses.pop()
-        if (countResponse && countResponse.hits) {
-          setCount(countResponse.hits.total.value)
-        }
-
-        // return this continue main query normally
-        return searchResponses
-      },
-    },
-
-    getQuery: (query, search_attributes) => {
-      let queryHash
-      if(searchMode === SearchModes.ORIGINAL){
-        queryHash = originalSearch(query, customQuery, search_attributes, searchSet)
-      } else if(searchMode === SearchModes.MULTIMATCH) {
-        queryHash = multimatchSearch(query, customQuery, search_attributes, searchSet)
-      } else if(searchMode === SearchModes.DISMAX){
-        queryHash = dismaxSearch(query, customQuery, search_attributes, searchSet)
-      } else if(searchMode === SearchModes.POSH){
-        queryHash = poshSearch(query, customQuery, search_attributes, searchSet)
-      } else if(searchMode === SearchModes.BOOSTY){
-        queryHash = boostySearch(query, customQuery, search_attributes, searchSet)
+        // console.log( 'finishing with qh', query, queryHash )
+        return queryHash
       }
-
-      // console.log( 'finishing with qh', query, queryHash )
-      return queryHash
-    }
-  })
+    })
+  }, [])
 
   function handleHideSearchy(newHideSearchy){
     setHideSearchy(newHideSearchy)
@@ -678,7 +631,6 @@ export default function Catalog() {
   } else {
     mobileFacetTogglerMessage = "Hide Options"
   }
-
 
   return (
     <div className="body-container">
@@ -778,124 +730,101 @@ export default function Catalog() {
             }/>
 
             <SearchAccordion title="Broadcast Date" content={
-              <>
-                <div>
-                  <input id="startDate" type="date" name="startDate" onChange={ (e) => handleDateQuery(e.target.id, e.target.value) } />
-                  <div className="date-text">to</div>
-                  <input id="endDate" type="date" name="endDate" onChange={ (e) => handleDateQuery(e.target.id, e.target.value) } />
-                </div>
-              </>
+              <div>
+                <input id="startDate" type="date" name="startDate" onChange={ (e) => handleDateQuery(e.target.id, e.target.value) } />
+                <div className="date-text">to</div>
+                <input id="endDate" type="date" name="endDate" onChange={ (e) => handleDateQuery(e.target.id, e.target.value) } />
+              </div>
             }/>
 
             <SearchAccordion title="Availability" content={
-              <>
                 <RefinementList
                   attribute="access_level"
                   // transformItems={ accessLevel }
                 />
-              </>
             }/>
 
             <hr />
 
             <SearchAccordion title="Media Type" content={
-              <>
-                <RefinementList
-                  attribute="media_type"
-                />
-              </>
+              <RefinementList
+                attribute="media_type"
+              />
             }/>
 
             <hr />
 
             <SearchAccordion title="Producing Organization" content={
-              <>
-                <RefinementList
-                  attribute="producing_org"
-                />
-              </>
+              <RefinementList
+                attribute="producing_org"
+                showMore={ true }
+              />
             }/>
 
             <hr />
 
             <SearchAccordion title="Asset Type" startClosed={true} content={
-              <>
-                <RefinementList
-                  attribute="pbcoreDescriptionDocument.pbcoreAssetType.text"
-                />
-              </>
+              <RefinementList
+                attribute="pbcoreDescriptionDocument.pbcoreAssetType.text"
+              />
             }/>
 
             <hr />
 
             <SearchAccordion title="Genre" startClosed={true} content={
-              <>
-                <RefinementList
-                  attribute="genres"
-                />
-              </>
+              <RefinementList
+                attribute="genres"
+              />
             }/>
 
             <hr />
 
             <SearchAccordion title="Topic" startClosed={true} content={
-              <>
-                <RefinementList
-                  attribute="topics"
-                />
-              </>
+              <RefinementList
+                attribute="topics"
+              />
             }/>
 
             <SearchAccordion title="Contributing Organization" startClosed={true} content={
-              <>
-                <RefinementList
-                  attribute="contributing_orgs"
-                />
-              </>
+              <RefinementList
+                attribute="contributing_orgs"
+              />
             }/>
 
             <hr />
 
             <SearchAccordion title="Collection" startClosed={true} content={
-              <>
-                <RefinementList
-                  attribute="special_collections"
-                  transformItems={ prettyCollections }
-                />
-              </>
+              <RefinementList
+                attribute="special_collections"
+                transformItems={ prettyCollections }
+              />
             }/>
 
             <hr />
 
             <SearchAccordion title="Series Title" startClosed={false} content={
-              <>
-                <RefinementList
-                  attribute="series_titles"
-                  searchable={true}
-                />
-              </>
+              <RefinementList
+                attribute="series_titles"
+                searchable={true}
+              />
             }/>
 
             <hr />
 
             <SearchAccordion title="Contributors" startClosed={false} content={
-              <>
-                <RefinementList
-                  attribute="contributors"
-                  searchable={true}
-                />
-              </>
+              <RefinementList
+                attribute="contributors"
+                searchable={true}
+              />
             }/>
 
             <hr />
 
             <SearchAccordion title="Orgs & People" startClosed={false} content={
-              <>
-                <RefinementList
-                  attribute="people"
-                  searchable={true}
-                />
-              </>
+              <RefinementList
+                attribute="people"
+                searchable={true}
+              />
             }/>
 
             <hr />
