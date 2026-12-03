@@ -26,7 +26,6 @@ export default function OrganizationShow() {
   const { org, esIndex } = useLoaderData()
   const { setPagedata } = useOutletContext()
 
-
   const shortName = org.short_name || org.Name || ""
   const city = org.city || org.City || ""
   const state = org.state || org.State || ""

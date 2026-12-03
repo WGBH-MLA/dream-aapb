@@ -37,7 +37,6 @@ export default function Organizations() {
   }, {})
 
   const states = Object.keys(organizationsByState).sort()
-
   states.forEach((state) => {
     organizationsByState[state].sort((a, b) =>
       (a["Short name"] || a.Name || "").localeCompare(
