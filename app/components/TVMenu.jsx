@@ -72,16 +72,17 @@ export default function TVMenu({
   };
 
   useEffect(() => {
-    checkScroll();
+    if (isGrid) return;
     const el = scrollRef.current;
     if (!el) return;
-      el.addEventListener("scroll", checkScroll);
-      window.addEventListener("resize", checkScroll);
+    checkScroll();
+    el.addEventListener("scroll", checkScroll);
+    window.addEventListener("resize", checkScroll);
     return () => {
       el.removeEventListener("scroll", checkScroll);
       window.removeEventListener("resize", checkScroll);
     };
-  }, [itemList]);
+  }, [itemList, isGrid]);
 
   const handleScroll = (direction) => {
     const el = scrollRef.current;
@@ -92,42 +93,45 @@ export default function TVMenu({
       behavior: "smooth",
     });
   };
-  
+
+  const cards = itemList.map((item, index) => (
+    <CarouselCard key={item.key ?? index} item={item} showDesc={showDesc} />
+  ));
+
   return (
-  <div className={`carousel-container ${isThreeColumn ? "three-columns" : ""} ${isGrid ? "grid-layout" : ""}`}>
-
-    {(title || seeAllURL) && (
-      <div className="carousel-header">
-        <h2 className="carousel-title">{title}</h2>
-        {seeAllURL && (
-          <a className="carousel-see-all" href={seeAllURL}>
-            See All <span className="carousel-see-all-arrow">&rsaquo;</span>
-          </a>
-        )}
-      </div>
-    )}
-
-    <div className="carousel-slider-wrapper">
-      {showNav && canScrollLeft && (
-          <NavButton
-            direction="left"
-            onClick={() => handleScroll("left")}
-          />
+    <div
+      className={`carousel-container ${isThreeColumn ? "three-columns" : ""} ${
+        isGrid ? "grid-layout" : ""
+      }`}
+    >
+      {(title || seeAllURL) && (
+        <div className="carousel-header">
+          <h2 className="carousel-title">{title}</h2>
+          {seeAllURL && (
+            <a className="carousel-see-all" href={seeAllURL}>
+              See All <span className="carousel-see-all-arrow">&rsaquo;</span>
+            </a>
+          )}
+        </div>
       )}
 
-      <div className="carousel-track" ref={scrollRef}>
-        {itemList.map((item, index) => (
-          <CarouselCard key={item.key ?? index} item={item} showDesc={showDesc} />
-        ))}
-      </div>
+      {isGrid ? (
+        <div className="carousel-grid">{cards}</div>
+      ) : (
+        <div className="carousel-slider-wrapper">
+          {showNav && canScrollLeft && (
+            <NavButton direction="left" onClick={() => handleScroll("left")} />
+          )}
 
-      {showNav && canScrollRight && (
-          <NavButton
-            direction="right"
-            onClick={() => handleScroll("right")}
-          />
+          <div className="carousel-track" ref={scrollRef}>
+            {cards}
+          </div>
+
+          {showNav && canScrollRight && (
+            <NavButton direction="right" onClick={() => handleScroll("right")} />
+          )}
+        </div>
       )}
     </div>
-  </div>
-);
+  );
 }

@@ -5,7 +5,7 @@ import { collectionToTVProgram } from "../utils/toTVProgram"
 import { getCollections } from "../utils/fetch"
 
 export const loader = async () => {
-  let collections = await getCollections()
+  let collections = await getCollections("order=title")
   let programs = []
   if(collections){
     programs = collections.map((collection) => collectionToTVProgram(collection) )

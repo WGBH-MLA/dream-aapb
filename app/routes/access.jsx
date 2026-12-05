@@ -6,9 +6,8 @@ export default function Access() {
     <div className="body-container">
       <a className="back-link-nav" href="/about">&lt; About the AAPB</a>
       <BarTitle title="Access" />
-
       <div className="skinny-body-container">
-        <h2><b>On Location Research</b></h2><br />
+        <h2><b>On Location Research</b></h2>
         <p>
           Approximately 30% of the American Archive of Public Broadcasting (AAPB) collection is
           accessible anywhere in the United States through the Online Reading Room on the AAPB website. Members of
@@ -18,10 +17,10 @@ export default function Access() {
           locations must agree to abide by AAPB Access Policies.
         </p>
 
-        <h2><b>Visiting GBH</b></h2><br />
+        <h2><b>Visiting GBH</b></h2>
         <div className="marleft">
           <img className="spaced-left" src='https://s3.amazonaws.com/americanarchive.org/on-location/wgbh-exterior.jpg' />
-          <ul className="blank-list" style={{ width: "auto", marginLeft: 0 }}>
+          <ul className="blank-list">
             <li><b>Hours and Location:</b></li>
             <li>8 am to 5 pm, Monday through Friday</li>
             <li>WGBH Educational Foundation</li>
@@ -41,14 +40,14 @@ export default function Access() {
         </p>
 
 
-        <h2><b>Visiting the Library of Congress</b></h2><br />
+        <h2><b>Visiting the Library of Congress</b></h2>
         <p>The Library of Congress Motion Picture, Broadcasting and Recorded Sound Division contains two sections, Recorded Sound and Moving Image. These two sections have distinct policies and procedures regarding on-site access.
         </p>
 
-        <h2><b>Recorded Sound Section</b></h2><br />
+        <h2><b>Recorded Sound Section</b></h2>
         <div className="marleft">
           <img className="spaced-left" src='https://s3.amazonaws.com/americanarchive.org/on-location/library-exterior.jpg' />
-          <ul className="blank-list" style={{ width: "auto", marginLeft: 0 }}>
+          <ul className="blank-list">
             <li><b>Hours and Location:</b></li>
             <li>8:30 am to 5 pm, Monday through Friday</li>
             <li>Library of Congress</li>
@@ -84,7 +83,7 @@ export default function Access() {
           Offsite researchers may begin their search by using the <a href="https://www.loc.gov/rr/record/">Recorded Sound Research Center site</a>, Library of Congress Online Catalog, or Sound Online Inventory and Catalog (SONIC). If unable to find a recording in the catalogs, please contact our reference staff by emailing <a href="mailto:rsrc@loc.gov">rsrc@loc.gov</a> or calling (202) 707-7833.
         </p>
 
-        <h2><b>Moving Image Section</b></h2><br />
+        <h2><b>Moving Image Section</b></h2>
         <ul className="blank-list">
           <li><b>Hours and Location:</b></li>
           <li>8:30 am to 5:00 pm, Monday through Friday</li>
@@ -94,7 +93,6 @@ export default function Access() {
           <li>Moving Image Research Center</li>
           <li>Washington, D.C. 20540-4690</li>
         </ul>
-
         <p>
           <b>Who Can View:</b><br />
           Digital access copies of American Archive of Public Broadcasting Collection materials are available to the public for screening in the Moving Image Research Center.
@@ -119,7 +117,7 @@ export default function Access() {
           The Library holds public media material other than the American Archive of Public Broadcasting Collection. When an access copy does not exist for public media that is not in the American Archive Collection, researchers can contact a reference librarian to discuss the possibility of generating a digital access copy.
         </p>
 
-        <h2><b>For Recorded Sound and Moving Image Collections</b></h2><br />
+        <h2><b>For Recorded Sound and Moving Image Collections</b></h2>
 
         <p>
           <b>Recording:</b><br />
@@ -149,7 +147,7 @@ export default function Access() {
           To facilitate applying for a card and reaching the reading room, please navigate to this URL: <a href="http://www.loc.gov/visit/maps-and-floor-plans/" target="_blank" rel="noopener noreferrer">http://www.loc.gov/visit/maps-and-floor-plans/</a>
         </p>
 
-        <h2><b>Searching the AAPB Website</b></h2><br />
+        <h2><b>Searching the AAPB Website</b></h2>
         <p>
           <b>General Search Tips</b>
         </p>
@@ -178,6 +176,6 @@ export default function Access() {
       <div className="skinnier-body-container">
         <LinkBankFooter />
       </div>
-    </div>
-  )
-}
+      </div>
+    )
+  }

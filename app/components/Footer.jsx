@@ -80,19 +80,9 @@ export default function Footer(props) {
 
       ]
     },
-    last: {
-      title: null,
-      titleURL: null,
-      links: [
-        {
-          url: "https://blog.americanarchive.org/",
-          text: "Blog"
-        },
-        {
-          url: "/feedback",
-          text: "Feedback"
-        },
-      ]
+    blog: {
+      title: "BLOG",
+      titleURL: "https://blog.americanarchive.org/",
     },
 
   }
@@ -104,7 +94,7 @@ export default function Footer(props) {
         <FooterLinks title={ linkData.explore.title } titleURL={ linkData.explore.titleURL } links={ linkData.explore.links } />
         <FooterLinks title={ linkData.participate.title } titleURL={ linkData.participate.titleURL } links={ linkData.participate.links } />
         <FooterLinks title={ linkData.about.title } titleURL={ linkData.about.titleURL } links={ linkData.about.links } />
-        <FooterLinks links={ linkData.last.links } />
+        <FooterLinks title={ linkData.blog.title } titleURL={ linkData.blog.titleURL }links={ linkData.blog.links } />
         <div className="footer-branding">
           <img src="/aapb.png" />
           <DonateButton />
