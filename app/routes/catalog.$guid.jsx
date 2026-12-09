@@ -1,6 +1,18 @@
 import { useEffect, useState } from "react"
 import { useLoaderData, useSearchParams, useOutletContext, Link } from "react-router"
 
+import { getRecord } from '../utils/getRecord'
+import { truth, niceTitle, dateTypeName, notEmpty, normalizeGuid, pageTitle, isAapbSource } from '../utils/helpers'
+import { getCiToken, getCiMediaURL } from '../utils/media'
+import { getAD, getCaption, getTranscript, getTranscriptData } from '../utils/sidecarFetchers'
+
+import Guid from '../classes/Guid'
+import Record from '../classes/Record'
+import VideoHound from '../classes/VideoHound'
+import Access from '../classes/Access'
+import Location from '../classes/Location'
+import MoreLikeThis from "../classes/MoreLikeThis"
+
 import Accordion from "../components/Accordion"
 import VideoPlayer from "../components/VideoPlayer"
 import HeaderBar from "../components/HeaderBar"
@@ -10,17 +22,7 @@ import Viewer from "../components/Viewer"
 import RelatedRecords from "../components/RelatedRecords"
 import WatchThis from "../components/WatchThis"
 import Agreement from "../components/Agreement"
-
-import { getRecord } from '../utils/getRecord'
-import Record from '../utils/Record'
-import { niceTitle, dateTypeName, notEmpty, normalizeGuid, pageTitle, isAapbSource } from '../utils/helpers'
-import { getCiToken, getCiMediaURL } from '../utils/media'
-import { getAD, getCaption, getTranscript, getTranscriptData } from '../utils/sidecarFetchers'
 import Citations from "../components/Citations"
-import VideoHound from '../classes/VideoHound'
-import Access from '../classes/Access'
-import Location from '../classes/Location'
-import MoreLikeThis from "../classes/MoreLikeThis"
 
 export const loader = async ({params, request}) => {
   let esIndex = process.env.ES_INDEX
@@ -28,12 +30,14 @@ export const loader = async ({params, request}) => {
   let esAPIKey = process.env.ES_API_KEY
   let data = {}
 
-  let guid = normalizeGuid(params.guid)
+  let guid = new Guid(params.guid)
+  // look i know
+  data.guid = guid.guid
 
   // get record from es
-  let recordData = await getRecord(guid, esURL, esIndex, esAPIKey)
+  let recordData = await getRecord(data.guid, esURL, esIndex, esAPIKey)
   if(!recordData){
-    throw `Asset ${guid} was not found!!`
+    throw `Asset ${data.guid} was not found!!`
   } else {
     data.recordData = recordData
     data.mediaURL = null
@@ -147,7 +151,9 @@ export default function ShowRecord() {
   const { pagedata, setPagedata } = useOutletContext()
   const [viewerOpen, setViewerOpen] = useState(true)
   const [transcriptData, setTranscriptData] = useState(false)
-
+  const [startTime, setStartTime] = useState(null)
+  const [endTime, setEndTime] = useState(null)
+  
   const handleViewerToggle = (e) => {
     setViewerOpen(!viewerOpen)
   }
@@ -165,6 +171,7 @@ export default function ShowRecord() {
 
   // class instance cant survive ssr serialization, so do it again
   let record = new Record(data.recordData)
+  let guid = new Guid(data.guid)
 
   let transcriptViewer
   if(data.transcriptURL){
@@ -183,6 +190,14 @@ export default function ShowRecord() {
 
   // preserve link back to users referring search (if available), via url params
   const [searchParams, setSearchParams] = useSearchParams()
+  var start = searchParams.get("start")
+  var end = searchParams.get("end")
+
+  if(truth(start) || truth(end)){
+    data.start = start
+    data.end = end
+  }
+
   let yourQuery = ""
   if(searchParams.get(`${data.esIndex}[query]`)){
     yourQuery = `?${data.esIndex}[query]=${searchParams.get(`${data.esIndex}[query]`)}`
@@ -365,17 +380,22 @@ export default function ShowRecord() {
           <div id="show-media" className="marbot">
             <div className={ videoPlayerClasses }> 
               <VideoPlayer
-                guid={ record.guid }
+                // guid class instance
+                guid={ guid }
+                // where available
+                start={ data.start }
+                end={ data.end }
                 title={ record.title }
                 mediaURL={ data.mediaURL }
+                mediaType={ record.media_type }
                 adHLSURL={ data.adHLSURL }
                 captionURL={ data.captionURL }
               />
 
               { watchThis }
             </div>
-            { transcript }
 
+            { transcript }
           </div>
 
           <div className="show-columns">

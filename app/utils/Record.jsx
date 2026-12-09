@@ -1,5 +1,5 @@
 import { AccessTypes } from "../utils/AccessTypes"
-import { notEmpty } from "../utils/helpers"
+import { notEmpty, normalizeGuid } from "../utils/helpers"
 
 export default class Record {
   // view helper class for common pbcore stuff
@@ -14,7 +14,7 @@ export default class Record {
     this.id = this.data.id
 
     // accessors that actually get used in this class (keep the properties limited to stuff getting called on the view for cleanness)    
-    this.guid = this.data.guid
+    this.guid = normalizeGuid(this.data.guid)
     this.pbcoreDescriptionDocument = this.data.pbcoreDescriptionDocument
     this.media_type = this.data.media_type
     this.title = this.data.title

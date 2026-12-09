@@ -1,6 +1,10 @@
 /*wariables*/
 :root {
-  --player-height: 10.5em;
+  /*16:9*/
+/*  --player-height: 10.5em;
+  --poster-height: 25em;*/
+  /*4:3*/
+  --player-height: 18.25em;
   --poster-height: 25em;
 
 }
@@ -1733,6 +1737,9 @@ div#show-media div.show-thumbnail img.thumbnail-bar {
   height: 3em;
 }
 
+div.vjs-progress-holder {
+  overflow: hidden;
+}
 
 div.media-area-container {
   overflow: hidden;
@@ -1743,6 +1750,10 @@ div.media-area-container.full {
   display: block;
   margin-left: 20%;
   width: 60%;
+}
+
+div.vjs-control-bar {
+  z-index: 30000  ;
 }
 
 div.show-title {
@@ -2641,30 +2652,6 @@ div.page-container div.sidey-body-container.exhibit-title {
   vertical-align: middle;
 }
 
-div.page-container div.sidey-body-container.exhibit-title div.exhibit-top-container {
-  width: 100%;
-  display: inline-flex;
-  overflow-x: hidden;
-}
-
-div.page-container div.sidey-body-container.exhibit-title div.exhibit-top-container h2 {
-  border-radius: 8px 8px 0px 0px;
-  padding: 2em;
-  width: 30%;
-}
-
-div.page-container div.sidey-body-container.exhibit-title div.exhibit-top-container img {
-  margin-left: 4em;
-  margin-right: 4em;
-  margin-left: auto;
-  margin-right: auto;
-  padding-top: 2em;
-  padding-bottom: 2em;
-  width: 40%;
-  aspect-ratio: 4/3;
-  object-fit: cover;
-}
-
 .explore-exhibit-dropdown {
   position: absolute;
   top: 0;
@@ -2716,42 +2703,6 @@ div.page-container div.sidey-body-container.exhibit-title div.exhibit-top-contai
 .exhibit-breadcrumb-current {
   font-weight: 600;
   color: #333;
-}
-
-div.exhibit-title div.exhibit-top-container {
-  background-color: #f9f9f9;
-}
-
-div.exhibit-title div.exhibit-top-slice-container {
-  border-radius: 8px 8px 0px 0px;
-}
-
-div.exhibit-title div.exhibit-top-back-link-container {
-  border-radius: 0px 0px 8px 8px;
-}
-
-a.exhibit-top-back-link {
-  text-decoration: none;
-  margin-left: -1em;
-  border-radius: 8px;
-  width: 24%;
-  padding: 1em;
-  display: block;
-  font-size: 0.65em;
-}
-.collection-header {
-  background-color: #292A72;
-  width: 85vw;
-  color: #fff;
-  position: relative;
-  padding: 18px 32px;
-  width: 100%;
-}
-
-.collection-header h2 div {
-  color: #fff;
-  font-size: 1em;
-  font-weight: bold;
 }
 
 div.collection-main-grid {
@@ -2863,7 +2814,6 @@ a.top-back-link {
   border-radius: 8px;
   width: 40%;
   display: block;
-  font-size: 0.75em;
 }
 
 a.back-link:hover, a.top-back-link:hover {

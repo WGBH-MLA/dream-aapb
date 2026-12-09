@@ -1,8 +1,9 @@
 import { useState } from 'react'
 import { useNavigate } from "react-router"
+
+import thumbnailURL from "../utils/thumbnailURL"
 import { renderBlocks, dangerousDiv } from "./contentHelpers"
 import NiceItem from "../components/NiceItem"
-import thumbnailURL from "../utils/thumbnailURL"
 import LayoutSearch from "../components/LayoutSearch"
 import BarTitle from "../components/BarTitle"
 
@@ -17,14 +18,15 @@ export function renderCollection(collection, esConfig) {
   const handleCollectionSearch = (val) => {
     setSearch(val)
   }
-
+  
   let niceItems, niceItemsContainer
   niceItems = collection.featured_items.map((item, i) => {
     return <NiceItem
-      key={ i }
-      title={item.value.title}
-      guid={item.value.guids[0]}
-      itemURL={`/catalog/${item.value.guids[0]}`}
+      key={ i+item.guid }
+      title={ item.value.title }
+      guid={ item.guid }
+      mediaType={ item.record.media_type }
+      itemURL={ `/catalog/${item.guid.guid_timeframe}` }
     />
   })
 
@@ -36,7 +38,7 @@ export function renderCollection(collection, esConfig) {
         <div className="page-body marbot">
           <div className="nice-items-container marbot">
             <div className="nice-items-wrapper">
-              {niceItems}
+              { niceItems }
             </div>
           </div>
         </div>
@@ -70,10 +72,9 @@ export function renderCollection(collection, esConfig) {
   let rightBlocks = renderBlocks(collection.content.filter(block => block.type === "background"))
 
   return (
-    <div className="page-container collection-page-container">
-      <a className="top-back-link-nav" href="/collections">&lt; Back To Special Collections</a>
+    <div className="page-container">
+      <a className="top-back-link smarbot" href="/collections">&lt; Back To Special Collections</a>
       <BarTitle title={ dangerousDiv(collection.title, false) } />
-      
 
       <div className="collection-main-grid">
 

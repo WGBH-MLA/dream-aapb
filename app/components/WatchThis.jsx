@@ -1,4 +1,4 @@
-import Record from "../utils/Record"
+import Record from "../classes/Record"
 import Thumbnail from "../components/Thumbnail"
 import { ThumbnailTypes } from "../utils/ThumbnailTypes"
 

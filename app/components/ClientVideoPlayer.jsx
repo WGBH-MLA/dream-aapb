@@ -6,7 +6,7 @@ import Thumbnail from "../components/Thumbnail"
 import Captions from "../components/Captions"
 import thumbnailURL from "../utils/thumbnailURL"
 import { addSkipButtons, addADButton, skipPlayer, togglePlayer } from "../utils/playerHelpers"
-import { checkVisible } from "../utils/helpers"
+import { truth, checkVisible } from "../utils/helpers"
 
 export default function ClientVideoPlayer(props){
   if(!props.guid){
@@ -25,6 +25,28 @@ export default function ClientVideoPlayer(props){
     setPippy(pippy)
 
     if(props.mediaURL && videojs.getAllPlayers().length == 0){
+
+      const start = props.start
+      const end = props.end
+      if(truth(start) || truth(end)){
+        console.log( 'found start or end!!', start, end )
+        videojs.use("*", function(player) {
+          return {
+            setSource(srcObj, next) {
+              next(null, srcObj)
+            },
+            duration(dur) {
+              return end - start
+            },
+            currentTime(ct) {
+              return Math.max(0, ct - start)
+            },
+            setCurrentTime(ct) {
+              return Math.min(end, Math.max(start, ct + start))
+            }
+          }
+        })
+      }
 
       videojs('vjs-player', {
         fluid: true,
@@ -86,8 +108,17 @@ export default function ClientVideoPlayer(props){
               }              
             }  
           }
-          
         })
+
+        if(truth(start) || truth(end)){
+          player.on('loadedmetadata', () => player.currentTime(0))
+          player.on('timeupdate', () => {
+            if (player.currentTime() >= (end - start)) {
+              console.log( 'enough!!!' )
+              player.pause()
+            }
+          })
+        }
 
         // this.on('ended', function() {
           // videojs.log('whoa mama!!')
@@ -117,7 +148,8 @@ export default function ClientVideoPlayer(props){
   } else {
     return (
       <Thumbnail
-        guid={ props.guid }
+        // we passed in a guid class instance to handle possible start/end time
+        guid={ props.guid.guid }
         mediaType={ props.mediaType }
       />
     )

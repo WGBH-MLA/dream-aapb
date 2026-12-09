@@ -2,8 +2,8 @@ import { useLoaderData } from 'react-router'
 import { getPageBySlug } from '../utils/fetch'
 import { getRecords } from '../utils/getRecord'
 import { renderCollection } from '../classes/collectionPresenter'
+import Guid from '../classes/Guid'
 import { extractMeta } from '../utils/meta'
-import { normalizeGuid } from '../utils/helpers'
 
 export const loader = async ({
   params,
@@ -21,19 +21,14 @@ export const loader = async ({
   let featuredRecords = {}
   if(collection.featured_items.length > 0){
     // collect the guids they said
-    let featured_guids = collection.featured_items.map((item) => normalizeGuid(item.value.guids[0]))
+    collection.featured_items = collection.featured_items.map((item) => ({...item, guid: new Guid(item.value.guids[0]) }) )
 
     // get some records they said
-    let records = await getRecords(featured_guids, esURL, esIndex, apiKey)
-    if(!records){
-      records = []
-    }
+    let records = await getRecords(collection.featured_items.map((fi) => fi.guid.guid), esURL, esIndex, apiKey)
+    let esGuids = records.map((r) => r.guid)
 
-    // make a freakin dictionary they said
-    records.forEach((record) => featuredRecords[record.guid] = record)
-
-    // mix it back in to the collection they said
-    collection.featuredRecords = featuredRecords
+    // mix em back in to the collection they said
+    collection.featured_items = collection.featured_items.filter((fi) => esGuids.includes(fi.guid.guid) ).map((item) => ({...item, record: records.find((r) => r.guid == item.guid.guid) }) )
   }
 
   return { collection, serverURL, esIndex, esURL, apiKey }

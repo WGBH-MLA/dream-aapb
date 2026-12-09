@@ -68,7 +68,9 @@ export default function Thumbnail(props) {
         threshold: 0
       })
 
-      observer.observe(target)
+      if(target){
+        observer.observe(target)
+      }
 
     }, [])
   }
