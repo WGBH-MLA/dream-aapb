@@ -1650,30 +1650,61 @@ div.show-description {
 }
 
 div.related-records-container {
+  background-color: #eee;
   display: block;
 }
 
 div.related-records {
-  background-color: #eee;
   height: 10em;
 }
 
-div.related-records div.related-records-content {
+div.related-records div.related-records {  
   display: inline-flex;
   margin-left: 1em;
 }
 
-div.related-records h4 {
+div.related-records a.related-record {
+  margin-left: 1em;
+  overflow: hidden;
+  display: inline-block;
+  position: relative;
+  width: 6em;
+  height: 6em;
+}
+
+div.related-records a.related-record:hover > div.related-record-title {
+  display: block;
+  z-index: 20000;
+  opacity: 0.85;
+}
+
+div.related-record-title {
   padding-top: 1em;
-  padding-bottom: 1em;
-}
-
-div.related-records div.nice-item {
-  width: 7em;
-}
-
-div.related-records div.nice-item h2 {
+  padding-left: 1em;
+  opacity: 0;
+  position: absolute;
+  top: 0;
+  /*display: none;*/
+  color: #000;
+  background-color: #fff;
   font-size: 0.65em;
+  transition: opacity 0.6s;
+}
+
+div.thumbnail.related-thumbnail {
+  width: 6em;
+}
+
+div.thumbnail.related-thumbnail img {
+  position: absolute;
+  width: 6em;
+  height: 4.5em;
+}
+
+div.thumbnail.related-thumbnail img.thumbnail-bar {
+  left: 0;
+  bottom: 0;
+  height: 1.5em;
 }
 
 div.watch-this {
@@ -1735,10 +1766,6 @@ div#show-media div.show-thumbnail img {
 div#show-media div.show-thumbnail img.thumbnail-bar {
   display: inline;
   height: 3em;
-}
-
-div.vjs-progress-holder {
-  overflow: hidden;
 }
 
 div.media-area-container {

@@ -25,6 +25,8 @@ export default function Thumbnail(props) {
       classes = "thumbnail cms-thumbnail"
      } else if(props.type === ThumbnailTypes.WATCHTHIS){
       classes = "thumbnail watch-thumbnail"
+    } else if(props.type === ThumbnailTypes.RELATEDRECORDS){
+      classes = "thumbnail related-thumbnail"
     } else {
       classes = "thumbnail show-thumbnail"
     }

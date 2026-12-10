@@ -22,6 +22,12 @@ export default class Record {
     this.topics = this.data.topics
     this.contributing_orgs = this.data.contributing_orgs
 
+
+    // if(notEmpty(this.pbcoreDescriptionDocument.pbcoreAssetDate)){
+    // todo date class
+    //   this.year = this.pbcoreDescriptionDocument.pbcoreAssetDate[0].value
+    // }
+
     this.access_level = "private"
     if(notEmpty(this.data.pbcoreDescriptionDocument.pbcoreAnnotation)){
       let levelAnnotation = this.data.pbcoreDescriptionDocument.pbcoreAnnotation.find((pba) => pba.annotationType === "Level of User Access")
