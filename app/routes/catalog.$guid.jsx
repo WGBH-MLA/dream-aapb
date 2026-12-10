@@ -433,10 +433,11 @@ export default function ShowRecord() {
               <Accordion title="Citations">
                 <Citations record={ record } />
               </Accordion>
+
+              { relatedRecords }
             </div>
           </div>
 
-          { relatedRecords }
         </div>
       </div>
     </>
