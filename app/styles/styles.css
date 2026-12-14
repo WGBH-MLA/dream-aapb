@@ -4,7 +4,7 @@
 /*  --player-height: 10.5em;
   --poster-height: 25em;*/
   /*4:3*/
-  --player-height: 18.25em;
+  --player-height: 15em;
   --poster-height: 25em;
 
 }
@@ -371,7 +371,7 @@ div.skinnier-body-container {
 div.skinny-body-container {
   font-size: 1.5em;
   width: 75%;
-  margin-left: 10%;
+  margin-left: 12.5%;
   text-align: left;
 }
 /*
@@ -1741,6 +1741,7 @@ div.instantiation-blurb {
 
 
 div#show-media {
+  font-size: 1em;
   width: 100%;
   height: var(--player-height);
   max-height: var(--player-height);
@@ -1842,8 +1843,6 @@ div.video-player-container {
   color: #fff;
   background-color: #000;
   width: 100%;
-
-  height: var(--player-height);
   transition: height 0.8s, width 0.8s;
   z-index: 100;
 }
@@ -1931,12 +1930,11 @@ div.transcript-viewer.open {
 
 div.transcript-viewer {
   display: none;
-  font-size: 0.65em;
+  font-size: 1em;
   background-color: #eee;
-  padding-left: 1em;
-  padding-top: 2em;
+  padding-left: 0.5em;
+  padding-top: 1em;
   padding-bottom: 1.2em;
-  height: 9.85em;
   overflow-y: scroll;
 }
 
@@ -1946,7 +1944,7 @@ div.transcript-viewer.wide {
 
 div.transcript-line {
   display: block;
-  padding-bottom: 0.25em;
+  padding-bottom: 0.1em;
 }
 
 div.transcript-viewer div.transcript-line svg {
@@ -1960,13 +1958,14 @@ div.transcript-viewer div.transcript-line svg {
 div.transcript-viewer div.transcript-line div {
   display: inline-block;
   width: 85%;
+  font-size: 0.65em;
 }
 
 div.transcript-viewer div.transcript-line span {
   display: block;
   opacity: 0;
-  margin-left: 4em;
-  font-size: 0.7em;
+  margin-left: 1em;
+  font-size: 0.4em;
   color: #aaa;
 }
 
@@ -1994,6 +1993,10 @@ div.transcript-viewer div.transcript-line.highlight mark {
 div.transcript-viewer div.transcript-line mark.hot {
   /*thats hot*/
   background-color: #ff0;
+}
+
+div.transcript-viewer-container {
+  height: var(--player-height);
 }
 
 div.transcript-viewer-container div.transcript-search {
@@ -4087,7 +4090,7 @@ div#mobile-sidebar-toggler {
 @media only screen and (min-width: 1600px) {
   /*taller playerfor big screels*/
   :root {
-    --player-height: 14em;
+    --player-height: 21.5em;
   }
 
 
@@ -4128,13 +4131,16 @@ div#mobile-sidebar-toggler {
 
   /*====show page====*/
   /*bigtviewer*/
+  div.transcript-viewer-container, div.transcript-viewer-container div.transcript-viewer {
+    height: var(--player-height);
+  }
   div.transcript-viewer-container div.transcript-search {
     margin-left: 0.5em;
   }
-  div.transcript-viewer {
+  /*div.transcript-viewer {
     height: 16.25em;
   }
-
+*/
   div.transcript-viewer-container div.transcript-search a.transcript-search-button {
     width: 5%;
     min-width: 5%;
@@ -4143,6 +4149,11 @@ div#mobile-sidebar-toggler {
   div.transcript-viewer-container div.transcript-search label {
     min-width: 22%;
     width: 22%;
+  }
+
+  div#show-media {
+    margin-left: 12.5%;
+    width: 80%;
   }
 
   /*show page media player*/
