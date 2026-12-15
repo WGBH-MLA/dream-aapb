@@ -140,7 +140,7 @@ export default function ClientVideoPlayer(props){
   if(props.mediaURL){
     return (
       <div id="video-player-container" className={ playerClasses }>
-        <video className="video-js" id="vjs-player" poster={ thumbnailURL(props.guid) } controls preload="auto" width="640" height="480">
+        <video className="video-js" id="vjs-player" poster={ thumbnailURL(props.guid.guid) } controls preload="auto" width="640" height="480">
           <source type="application/x-mpegURL" src={ props.mediaURL || "/A_Colour_Box_512kb.mp4" } />
           { captions }
         </video>
