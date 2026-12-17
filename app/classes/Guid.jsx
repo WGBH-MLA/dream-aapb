@@ -16,7 +16,6 @@ export default class Guid {
       timeframe = parts[1]
 
       let times
-      console.log( 'FUCK!', timeframe )
       if(timeframe.includes("&")){
         // probably better to use actual URLParams for this in case of more params
         times = timeframe.split("&")
