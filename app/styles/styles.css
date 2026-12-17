@@ -6,6 +6,7 @@
   /*4:3*/
   --player-height: 15em;
   --poster-height: 25em;
+  --related-height: 7em;
 
 }
 
@@ -1664,12 +1665,12 @@ div.related-records div.related-records {
 }
 
 div.related-records a.related-record {
-  margin-left: 1em;
+  margin-left: 1.3em;
   overflow: hidden;
   display: inline-block;
   position: relative;
-  width: 6em;
-  height: 6em;
+  width: var(--related-height);
+  height: var(--related-height);
 }
 
 div.related-records a.related-record:hover > div.related-record-title {
@@ -1697,15 +1698,15 @@ div.related-record-title {
 }
 
 div.thumbnail.related-thumbnail {
-  height: 6em;
-  width: 6em;
+  height: var(--related-height);
+  width: var(--related-height);
 }
 
 div.thumbnail.related-thumbnail img {
   object-fit: cover;
   position: absolute;
-  width: 6em;
-  height: 6em;
+  width: var(--related-height);
+  height: var(--related-height);
 }
 
 div.thumbnail.related-thumbnail img.thumbnail-bar {

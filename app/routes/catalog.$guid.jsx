@@ -350,7 +350,7 @@ export default function ShowRecord() {
 
     if(notEmpty(data.related_records)){
       relatedRecords = (
-        <div className="show-metadata-container related-records-container marbot">
+        <div className="show-metadata-container related-records-container smarbot">
           <div className="show-metadata-header">Related Records</div>
           <RelatedRecords records={ data.related_records } />
         </div>
