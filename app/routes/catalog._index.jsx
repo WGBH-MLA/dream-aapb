@@ -221,6 +221,7 @@ export default function Catalog() {
   }
 
   function indicesToUse(search_set, asset_index, transcript_index){
+    return asset_index
     if(search_set === SearchSubsets.RECORD){
       // console.log( "RECORD" )
       return asset_index
