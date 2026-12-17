@@ -34,8 +34,14 @@ export async function getTranscript(guid){
 
 export async function getTranscriptData(url){
   // returns the line objects only
-  let resp = await fetch(url, {})
-  let data = await resp.json()
+  let resp, data 
+  try {
+    resp = await fetch(url, {})
+    data = await resp.json()
+  } catch(err){
+    console.log( 'Problem getting transcript data!!' )
+  }
+
   if(data && data.parts){
     return data.parts
   } else {

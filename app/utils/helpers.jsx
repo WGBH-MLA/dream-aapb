@@ -154,3 +154,10 @@ export function isAapbSource(source) {
   return !!source &&
     source.trim().toLowerCase().replace(/^https?:\/\//, "").startsWith("americanarchive")
 }
+
+export function findOneByAndTruncate(target, array){
+  let found = array.filter((t) => t.includes(target))
+  if(found.length > 0){
+    return found[0].replaceAll(target, "")
+  }
+}

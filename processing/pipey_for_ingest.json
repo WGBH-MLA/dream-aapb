@@ -1,0 +1,15 @@
+{
+  "description": "run ingest for normal Bulk API",
+  "processors": [
+    {
+      "pipeline": {
+        "name": "search-default-ingestion"
+      }
+    },
+    {
+      "pipeline": {
+        "name": "aapb-ovenlike-ingest"
+      }
+    }
+  ]
+}

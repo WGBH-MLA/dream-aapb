@@ -1,5 +1,5 @@
 export default class MoreLikeThis {
-  constructor(config, numRecords=4){
+  constructor(config, numRecords=3){
     if(!config || !config.esIndex || !config.esURL || !config.esAPIKey){
        throw "bad mlt config!!!"
     }

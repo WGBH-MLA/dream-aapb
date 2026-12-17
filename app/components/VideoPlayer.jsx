@@ -9,8 +9,11 @@ export default function VideoPlayer(props){
         <Suspense fallback="Loading...">
           <ClientVideoPlayer
             guid={ props.guid }
+            start={ props.start }
+            end={ props.end }
             title={ props.title }
             mediaURL={ props.mediaURL }
+            mediaType={ props.mediaType }
             adHLSURL={ props.adHLSURL }
             captionURL={ props.captionURL }
           />

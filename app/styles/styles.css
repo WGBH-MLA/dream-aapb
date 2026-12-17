@@ -1,3 +1,15 @@
+/*wariables*/
+:root {
+  /*16:9*/
+/*  --player-height: 10.5em;
+  --poster-height: 25em;*/
+  /*4:3*/
+  --player-height: 15em;
+  --poster-height: 25em;
+  --related-height: 7em;
+
+}
+
 /*instant*/
 ul.ais-Pagination-list {
   display: block;
@@ -360,7 +372,7 @@ div.skinnier-body-container {
 div.skinny-body-container {
   font-size: 1.5em;
   width: 75%;
-  margin-left: 10%;
+  margin-left: 12.5%;
   text-align: left;
 }
 /*
@@ -1639,35 +1651,92 @@ div.show-description {
 }
 
 div.related-records-container {
+  background-color: #eee;
   display: block;
 }
 
 div.related-records {
-  background-color: #eee;
   height: 10em;
 }
 
-div.related-records div.related-records-content {
+div.related-records div.related-records {  
   display: inline-flex;
   margin-left: 1em;
 }
 
-div.related-records h4 {
-  padding-top: 1em;
-  padding-bottom: 1em;
+div.related-records a.related-record {
+  margin-left: 1.3em;
+  overflow: hidden;
+  display: inline-block;
+  position: relative;
+  width: var(--related-height);
+  height: var(--related-height);
 }
 
-div.related-records div.nice-item {
-  width: 7em;
+div.related-records a.related-record:hover > div.related-record-title {
+  display: block;
+  z-index: 20000;
+  opacity: 0.85;
 }
 
-div.related-records div.nice-item h2 {
+div.related-record-title {
+  overflow: hidden;
+  width: 100%;
+  box-sizing: border-box;
+  height: 12em;
+  padding-top: 1.5em;
+  padding-left: 1em;
+  padding-right: 1em;
+  opacity: 0;
+  position: absolute;
+  top: 0;
+  /*display: none;*/
+  color: #000;
+  background-color: #fff;
   font-size: 0.65em;
+  transition: opacity 0.6s;
 }
 
-.instantiation-blurb {
-  margin: 25px 25px 35px ;
-  font-size: 16px;
+div.thumbnail.related-thumbnail {
+  height: var(--related-height);
+  width: var(--related-height);
+}
+
+div.thumbnail.related-thumbnail img {
+  object-fit: cover;
+  position: absolute;
+  width: var(--related-height);
+  height: var(--related-height);
+}
+
+div.thumbnail.related-thumbnail img.thumbnail-bar {
+  left: 0;
+  bottom: 0;
+  height: 1.5em;
+}
+
+div.watch-this {
+  left: 0;
+  top: 0;
+  position: absolute;
+  background-color: #00f;
+}
+
+div.watch-this div.watch-this-content {
+  display: inline-flex;
+  background-color: #0f0;
+}
+
+div.watch-this div.watch-this-content div.watch-item {
+  width: 4em;
+  height: 4em;
+  background-color: #f00;
+}
+
+div.instantiation-blurb {
+  padding: 1em;
+  background-color: #ddf;
+  font-size: 0.8em;
 }
 
 .catalog-alert-box {
@@ -1680,8 +1749,10 @@ div.related-records div.nice-item h2 {
 
 
 div#show-media {
+  font-size: 1em;
   width: 100%;
-
+  height: var(--player-height);
+  max-height: var(--player-height);
   display: inline-flex;
 }
 
@@ -1706,7 +1777,6 @@ div#show-media div.show-thumbnail img.thumbnail-bar {
   height: 3em;
 }
 
-
 div.media-area-container {
   overflow: hidden;
   width: 50%;
@@ -1716,6 +1786,10 @@ div.media-area-container.full {
   display: block;
   margin-left: 20%;
   width: 60%;
+}
+
+div.vjs-control-bar {
+  z-index: 30000  ;
 }
 
 div.show-title {
@@ -1803,6 +1877,16 @@ div.video-player-container.mini {
 }
 
 /*videojs custom styles*/
+div#vjs-player, div#vjs-player div.vjs-poster {
+  z-index: 20000;
+  height: var(--poster-height);
+  min-height: var(--poster-height);
+}
+
+div.video-player-container div video {
+  z-index: 30000;
+}
+
 vjs-audio-description-button {
   color: #fff;
 }
@@ -1854,12 +1938,11 @@ div.transcript-viewer.open {
 
 div.transcript-viewer {
   display: none;
-  font-size: 0.65em;
+  font-size: 1em;
   background-color: #eee;
-  padding-left: 1em;
-  padding-top: 2em;
+  padding-left: 0.5em;
+  padding-top: 1em;
   padding-bottom: 1.2em;
-  height: 9.85em;
   overflow-y: scroll;
 }
 
@@ -1869,7 +1952,7 @@ div.transcript-viewer.wide {
 
 div.transcript-line {
   display: block;
-  padding-bottom: 0.25em;
+  padding-bottom: 0.1em;
 }
 
 div.transcript-viewer div.transcript-line svg {
@@ -1883,13 +1966,14 @@ div.transcript-viewer div.transcript-line svg {
 div.transcript-viewer div.transcript-line div {
   display: inline-block;
   width: 85%;
+  font-size: 0.65em;
 }
 
 div.transcript-viewer div.transcript-line span {
   display: block;
   opacity: 0;
-  margin-left: 4em;
-  font-size: 0.7em;
+  margin-left: 1em;
+  font-size: 0.4em;
   color: #aaa;
 }
 
@@ -1919,10 +2003,12 @@ div.transcript-viewer div.transcript-line mark.hot {
   background-color: #ff0;
 }
 
+div.transcript-viewer-container {
+  height: var(--player-height);
+}
+
 div.transcript-viewer-container div.transcript-search {
-  margin-left: 3%;
   font-size: 1em;
-  padding: 1em;
   display: none;
 }
 
@@ -1934,15 +2020,14 @@ div.transcript-viewer-container div.transcript-search input {
   padding: 0.5em;
   border: 0;
   border-radius: 4px;
-  min-width: 40%;
-  width: 40%;
+  min-width: 42%;
+  width: 42%;
 }
 
 div.transcript-viewer-container div.transcript-search a.transcript-search-button {
   display: inline-block;
-
-  width: 3%;
-  min-width: 3%;
+  width: 5%;
+  min-width: 5%;
   min-height: 1px;
   margin-left: 0.5em;
 }
@@ -1958,8 +2043,8 @@ div.transcript-viewer-container div.transcript-search a.transcript-search-button
 div.transcript-viewer-container div.transcript-search label {
   text-align: center;
   display: inline-block;
-  min-width: 10%;
-  width: 10%;
+  min-width: 18%;
+  width: 18%;
   margin-left: 1em;
   font-size: 0.75em;
 }
@@ -1979,7 +2064,7 @@ div.transcript-viewer-container div.transcript-viewer-header.open b {
   color: #aaa;
 }
 
-div.transcript-viewer-container div.transcript-search a.transcript-search-button.disable svg {
+div.transcript-viewer-container div.transcript-search a.transcript-search-button.disable svg, div.transcript-viewer-container div.transcript-search label.disable {
   color: #aaa;
 }
 
@@ -2605,30 +2690,6 @@ div.page-container div.sidey-body-container.exhibit-title {
   vertical-align: middle;
 }
 
-div.page-container div.sidey-body-container.exhibit-title div.exhibit-top-container {
-  width: 100%;
-  display: inline-flex;
-  overflow-x: hidden;
-}
-
-div.page-container div.sidey-body-container.exhibit-title div.exhibit-top-container h2 {
-  border-radius: 8px 8px 0px 0px;
-  padding: 2em;
-  width: 30%;
-}
-
-div.page-container div.sidey-body-container.exhibit-title div.exhibit-top-container img {
-  margin-left: 4em;
-  margin-right: 4em;
-  margin-left: auto;
-  margin-right: auto;
-  padding-top: 2em;
-  padding-bottom: 2em;
-  width: 40%;
-  aspect-ratio: 4/3;
-  object-fit: cover;
-}
-
 .explore-exhibit-dropdown {
   position: absolute;
   top: 0;
@@ -2680,42 +2741,6 @@ div.page-container div.sidey-body-container.exhibit-title div.exhibit-top-contai
 .exhibit-breadcrumb-current {
   font-weight: 600;
   color: #333;
-}
-
-div.exhibit-title div.exhibit-top-container {
-  background-color: #f9f9f9;
-}
-
-div.exhibit-title div.exhibit-top-slice-container {
-  border-radius: 8px 8px 0px 0px;
-}
-
-div.exhibit-title div.exhibit-top-back-link-container {
-  border-radius: 0px 0px 8px 8px;
-}
-
-a.exhibit-top-back-link {
-  text-decoration: none;
-  margin-left: -1em;
-  border-radius: 8px;
-  width: 24%;
-  padding: 1em;
-  display: block;
-  font-size: 0.65em;
-}
-.collection-header {
-  background-color: #292A72;
-  width: 85vw;
-  color: #fff;
-  position: relative;
-  padding: 18px 32px;
-  width: 100%;
-}
-
-.collection-header h2 div {
-  color: #fff;
-  font-size: 1em;
-  font-weight: bold;
 }
 
 div.collection-main-grid {
@@ -2827,7 +2852,6 @@ a.top-back-link {
   border-radius: 8px;
   width: 40%;
   display: block;
-  font-size: 0.75em;
 }
 
 a.back-link:hover, a.top-back-link:hover {
@@ -3648,10 +3672,6 @@ div#mobile-sidebar-toggler {
     width: 40%;
   }
 
-  div.transcript-viewer-container div.transcript-search a.transcript-search-button {
-    width: 14%;
-  }
-
   div.transcript-viewer-container div.transcript-search a.transcript-search-button svg {
     width: 64px;
     height: 64px;
@@ -4054,9 +4074,6 @@ div#mobile-sidebar-toggler {
     width: 100%;
   }
 
-  div.video-player-container {
-  }
-
   div.video-player-container.mini {
     width: 32%;
   }
@@ -4079,6 +4096,11 @@ div#mobile-sidebar-toggler {
 
 /*beeg*/
 @media only screen and (min-width: 1600px) {
+  /*taller playerfor big screels*/
+  :root {
+    --player-height: 21.5em;
+  }
+
 
   div.hit-thumbnail img {
     height: 12em;
@@ -4115,27 +4137,47 @@ div#mobile-sidebar-toggler {
     max-width: 9.3%;
   }
 
-  /*show page*/
-
+  /*====show page====*/
   /*bigtviewer*/
-  div.transcript-viewer-container div.transcript-search {
-    margin-left: 13%;
+  div.transcript-viewer-container, div.transcript-viewer-container div.transcript-viewer {
+    height: var(--player-height);
   }
-  div.transcript-viewer {
+  div.transcript-viewer-container div.transcript-search {
+    margin-left: 0.5em;
+  }
+  /*div.transcript-viewer {
     height: 16.25em;
   }
+*/
+  div.transcript-viewer-container div.transcript-search a.transcript-search-button {
+    width: 5%;
+    min-width: 5%;
+  }
 
+  div.transcript-viewer-container div.transcript-search label {
+    min-width: 22%;
+    width: 22%;
+  }
+
+  div#show-media {
+    margin-left: 12.5%;
+    width: 80%;
+  }
+
+  /*show page media player*/
   div#show-media div.show-thumbnail {
     height: 15.075em;
   }
   div#show-media div.show-thumbnail img {
     height: 15.075em;
   }
-
+  
+  div.video-player-container {
+    height: 14em;
+  }
 
   div.related-records {
     background-color: #eee;
-    height: 13em;
   }
 
   div.related-records-content {

@@ -617,12 +617,16 @@ export default function Catalog() {
     setHideSearchy(newHideSearchy)
   }
 
-  let searchModeToggler = (
-    <div className="searchmode-toggler">
-      { Object.keys(SearchModes).map((mode) => <button className={ searchMode === SearchModes[mode] ? "selected" : "" } id={ `searchmode-${SearchModes[mode]}` } onClick={ () => setSearchMode(SearchModes[mode]) } >Search { mode }</button> ) }
-    </div>
-  )
+  let searchModeToggler
+  if(false){
+    searchModeToggler = (
+      <div className="searchmode-toggler">
+        { Object.keys(SearchModes).map((mode) => <button className={ searchMode === SearchModes[mode] ? "selected" : "" } id={ `searchmode-${SearchModes[mode]}` } onClick={ () => setSearchMode(SearchModes[mode]) } >Search { mode }</button> ) }
+      </div>
+    )
 
+  }
+  
   let mobileFacetTogglerMessage
   let searchFacetClasses = "search-facets-container"
   if(!showFacets){
@@ -641,7 +645,7 @@ export default function Catalog() {
       >
         <div id="mobile-sidebar-toggler" onClick={ () => handleHideSearchy(!hideSearchy) }>
           { mobileSidebarToggler }
-          <span>{ toggleMessage } Search UI</span>
+          <span>{ toggleMessage } Search UI</span>  
         </div>
 
         <div className="top-search-bar bmarleft smarbot smarright">

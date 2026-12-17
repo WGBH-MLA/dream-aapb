@@ -1,6 +1,6 @@
-curl -X DELETE -H "Authorization: ApiKey XzFjdXJaNEJlY0xxNy1obVJtTzE6clNuc0VhQUh3c3BEa3pMSUd6NWt6Zw==" "http://localhost:9200/aapb-chilly-aluminum"
+curl -X DELETE -H "Authorization: ApiKey XzFjdXJaNEJlY0xxNy1obVJtTzE6clNuc0VhQUh3c3BEa3pMSUd6NWt6Zw==" "http://localhost:9200/aapb-sweltering-lead"
 
-curl -v -X PUT "localhost:9200/aapb-chilly-aluminum/" \
+curl -v -X PUT "localhost:9200/aapb-sweltering-lead/" \
 -H "Authorization: ApiKey XzFjdXJaNEJlY0xxNy1obVJtTzE6clNuc0VhQUh3c3BEa3pMSUd6NWt6Zw==" \
 -H "Content-Type: application/json" \
 -d @mappy.json
