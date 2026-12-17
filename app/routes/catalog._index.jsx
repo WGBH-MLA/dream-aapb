@@ -138,7 +138,7 @@ export default function Catalog() {
   const data = useLoaderData()
 
   // include transcript in search or not
-  const [searchSet, setSearchSet] = useState(SearchSubsets.BOTH)
+  const [searchSet, setSearchSet] = useState(SearchSubsets.RECORD)
   // which querying style are we using
   const [searchMode, setSearchMode] = useState(SearchModes.BOOSTY)
   const [count, setCount] = useState(null)
@@ -221,7 +221,6 @@ export default function Catalog() {
   }
 
   function indicesToUse(search_set, asset_index, transcript_index){
-    return asset_index
     if(search_set === SearchSubsets.RECORD){
       // console.log( "RECORD" )
       return asset_index
@@ -725,14 +724,14 @@ export default function Catalog() {
           <hr />
 
           <div className={ searchFacetClasses }>
-            <SearchAccordion title="Options" content ={
-              <>
-                <div>Include</div>
-                <div><label>All Sources<input onChange={ () => handleSearchSet(SearchSubsets.BOTH, data.esIndex, data.tsIndex) } type="radio" value={SearchSubsets.BOTH} checked={ searchSet == SearchSubsets.BOTH ? "checked" : "" } name="search_set" /></label></div>
-                <div><label>Records<input onChange={ () => handleSearchSet(SearchSubsets.RECORD, data.esIndex, data.tsIndex) } type="radio" value={SearchSubsets.RECORD} checked={ searchSet == SearchSubsets.RECORD ? "checked" : "" } name="search_set" /></label></div>
-                <div><label>Transcripts<input onChange={ () => handleSearchSet(SearchSubsets.SEARCH_TRANSCRIPT, data.esIndex, data.tsIndex) } type="radio" value={SearchSubsets.SEARCH_TRANSCRIPT} checked={ searchSet == SearchSubsets.SEARCH_TRANSCRIPT ? "checked" : "" } name="search_set" /></label></div>
-              </>
-            }/>
+            { false && <SearchAccordion title="Options" content ={
+                          <>
+                            <div>Include</div>
+                            <div><label>All Sources<input onChange={ () => handleSearchSet(SearchSubsets.BOTH, data.esIndex, data.tsIndex) } type="radio" value={SearchSubsets.BOTH} checked={ searchSet == SearchSubsets.BOTH ? "checked" : "" } name="search_set" /></label></div>
+                            <div><label>Records<input onChange={ () => handleSearchSet(SearchSubsets.RECORD, data.esIndex, data.tsIndex) } type="radio" value={SearchSubsets.RECORD} checked={ searchSet == SearchSubsets.RECORD ? "checked" : "" } name="search_set" /></label></div>
+                            <div><label>Transcripts<input onChange={ () => handleSearchSet(SearchSubsets.SEARCH_TRANSCRIPT, data.esIndex, data.tsIndex) } type="radio" value={SearchSubsets.SEARCH_TRANSCRIPT} checked={ searchSet == SearchSubsets.SEARCH_TRANSCRIPT ? "checked" : "" } name="search_set" /></label></div>
+                          </>
+                        }/>}
 
             <SearchAccordion title="Broadcast Date" content={
               <div>
