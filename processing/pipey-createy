@@ -17,3 +17,8 @@ curl -v -X PUT "localhost:9200/_ingest/pipeline/aapb-ovenlike-pipeline-connector
 -H "Content-Type: application/json" \
 -d @pipey_for_connector.json
 
+
+
+
+
+

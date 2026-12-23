@@ -5,3 +5,9 @@ curl -v -X PUT "localhost:9200/aapb-sweltering-lead/" \
 -H "Content-Type: application/json" \
 -d @mappy.json
 
+
+
+
+
+
+
